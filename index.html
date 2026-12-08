@@ -1935,28 +1935,30 @@
       btn.textContent = "Sending...";
       toast.textContent = "";
       try {
-        const res = await fetch("https://formsubmit.co/ajax/johnowenst1@gmail.com", {
+        const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
-            _subject: `[JiStudio Inquiry] ${type.split("(")[0].trim()} — ${target}`,
-            _template: "table",
-            _captcha: "false",
-            email: email || "visitor@jistudio.web",
+            access_key: "b139aefb-3c6c-4e12-a353-def7c68fc94d",
+            subject: `[JiStudio Inquiry] ${type.split("(")[0].trim()} — ${target}`,
+            from_name: "JiStudio Web Brief",
+            replyto: email || "johnowenst1@gmail.com",
+            client_email: email || "(Not provided)",
             service: type,
             target_and_volume: target,
             proposed_offer: budget,
             notes: notes,
           }),
         });
-        if (res.ok) {
+        const data = await res.json();
+        if (res.ok && data.success) {
           toast.style.color = "#86efac";
           toast.textContent = "Inquiry sent directly to JiStudio — we'll reply within 12h!";
           btn.textContent = "Sent ✓";
           setTimeout(() => { btn.textContent = "Send Inquiry Directly ↗"; btn.disabled = false; }, 3000);
           return;
         }
-        throw new Error("HTTP " + res.status);
+        throw new Error(data.message || ("HTTP " + res.status));
       } catch {
         btn.disabled = false;
         btn.textContent = "Send Inquiry Directly ↗";

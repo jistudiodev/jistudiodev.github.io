@@ -3,204 +3,1183 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>JiStudio — E-Commerce, TikTok Shop, Shopee, 1688, Solana &amp; YouTube APIs + MCP Servers</title>
-  <meta name="description" content="Zero-dependency Python &amp; Node.js SDKs, runnable Claude/Cursor MCP servers, Postman collections, and 9 free n8n templates for Shopee, TikTok Shop, 1688, Goofish, Solana, Skyscanner &amp; YouTube." />
+  <title>JiStudio — Zero-Proxy Data APIs, Custom Scrapers &amp; Enterprise Pipelines</title>
+  <meta name="description" content="JiStudio builds 256 MB zero-proxy Apify scrapers, custom high-volume APIs, Python/Node SDKs, MCP servers, and n8n workflows for Vinted, Tokopedia, Shopee, TikTok Shop, 1688, Goofish &amp; B2B intelligence." />
   <link rel="canonical" href="https://jistudiodev.github.io/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="JiStudio — E-Commerce, TikTok Shop, Shopee, 1688, Solana &amp; YouTube APIs + MCP Servers" />
-  <meta property="og:description" content="Zero-dependency Python &amp; Node.js SDKs, runnable Claude/Cursor MCP servers, Postman collections, and 9 free n8n templates for Shopee, TikTok Shop, 1688, Goofish, Solana, Skyscanner &amp; YouTube." />
+  <meta property="og:title" content="JiStudio — We Turn Live Market Data Into Reliable APIs" />
+  <meta property="og:description" content="25+ zero-proxy public Apify actors, custom private APIs for high-volume teams, MCP servers for Claude/Cursor, and 12 free n8n templates." />
   <meta property="og:url" content="https://jistudiodev.github.io/" />
-  <meta property="og:image" content="https://api.apify.com/v2/key-value-stores/0J5jsCbmj4kPfyj6H/records/rapid-shopee-hero-v1.png" />
+  <meta property="og:image" content="https://api.apify.com/v2/key-value-stores/0J5jsCbmj4kPfyj6H/records/vinted-hero-v1.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="JiStudio — E-Commerce, TikTok Shop, Shopee, 1688, Solana &amp; YouTube APIs + MCP Servers" />
-  <meta name="twitter:description" content="Zero-dependency Python &amp; Node.js SDKs, runnable Claude/Cursor MCP servers, Postman collections, and 9 free n8n templates for Shopee, TikTok Shop, 1688, Goofish, Solana, Skyscanner &amp; YouTube." />
-  <meta name="twitter:image" content="https://api.apify.com/v2/key-value-stores/0J5jsCbmj4kPfyj6H/records/rapid-shopee-hero-v1.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "JiStudio",
+    "url": "https://jistudiodev.github.io",
+    "description": "Data engineering studio building zero-proxy commerce scrapers, custom high-volume APIs, MCP servers, and automation templates.",
+    "sameAs": [
+      "https://github.com/jistudiodev",
+      "https://apify.com/jistudio",
+      "https://dev.to/jistudiodev",
+      "https://huggingface.co/jistudiodev",
+      "https://www.kaggle.com/jistudio"
+    ]
+  }
+  </script>
   <style>
-:root { --bg:#0b0f17; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --accent:#38bdf8; --green:#34d399; --amber:#fbbf24; }
-* { box-sizing:border-box; }
-body { margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-a { color:var(--accent); text-decoration:none; }
-a:hover { text-decoration:underline; }
-.wrap { max-width:1060px; margin:0 auto; padding:24px 20px 64px; }
-nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:28px; }
-.brand { font-weight:800; font-size:1.1rem; color:#fff; letter-spacing:-0.02em; }
-.nav-links { display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }
-.hero { background:linear-gradient(135deg,#111827 0%,#0f172a 100%); border:1px solid var(--border); border-radius:16px; padding:28px; margin-bottom:28px; }
-.hero h1 { margin:0 0 10px; font-size:clamp(1.6rem,3vw,2.3rem); line-height:1.2; color:#fff; }
-.hero p { margin:0 0 18px; color:var(--muted); max-width:780px; }
-.hero img.banner { width:100%; max-width:860px; border-radius:12px; border:1px solid var(--border); margin:14px 0 18px; display:block; }
-.badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
-.badge { background:#1e293b; color:#e2e8f0; border:1px solid #334155; padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:600; }
-.badge.green { border-color:#065f46; color:var(--green); background:#064e3b44; }
-.ctas { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
-.btn { display:inline-block; padding:10px 16px; border-radius:10px; font-weight:700; font-size:0.9rem; border:1px solid var(--border); background:#1f2937; color:#fff; }
-.btn.primary { background:var(--accent); color:#0b0f17; border-color:var(--accent); }
-.btn.green { background:var(--green); color:#0b0f17; border-color:var(--green); }
-.btn:hover { opacity:0.92; text-decoration:none; }
-.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; margin:20px 0 32px; }
-.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; }
-.card h3 { margin:0 0 8px; color:#fff; font-size:1.08rem; }
-.card p { margin:0 0 14px; color:var(--muted); font-size:0.92rem; }
-.card .meta { font-size:0.8rem; color:var(--amber); margin-bottom:10px; font-weight:600; }
-pre { background:#06090f; border:1px solid var(--border); border-radius:12px; padding:16px; overflow-x:auto; font-size:0.85rem; line-height:1.5; position:relative; }
-code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
-.section-title { margin:32px 0 12px; font-size:1.35rem; color:#fff; }
-.faq-item { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:10px; }
-.faq-item h4 { margin:0 0 6px; color:#fff; }
-.faq-item p { margin:0; color:var(--muted); font-size:0.93rem; }
-footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.85rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
-</style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "JiStudio", "url": "https://jistudiodev.github.io", "sameAs": ["https://github.com/jistudiodev", "https://apify.com/jistudio", "https://rapidapi.com/Techssss/api/shopee-e-commerce-live-affiliate-intelligence"]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "JiStudio APIs & MCP Hub", "url": "https://jistudiodev.github.io"}</script>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fb;
+      --ink: #0a0a0d;
+      --muted: #5b6270;
+      --line: #e8ebf0;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --teal: #007782;
+      --green: #03ac0e;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Minimal Studio Header */
+    .topbar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 20;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: -0.04em;
+      color: #1d4ed8;
+    }
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb 0%, #6d28d9 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.22);
+    }
+    .logo span.sub {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-top: -3px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: #475569;
+    }
+    .nav a:hover { color: var(--ink); }
+    .nav-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #eceef2;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .nav-circle:hover {
+      background: var(--ink);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Editorial Split Hero — Exact Magazine Seam-Split Typography */
+    .hero-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 8px 40px 56px;
+      position: relative;
+    }
+    .hero-stage {
+      position: relative;
+      min-height: 560px;
+      display: grid;
+      grid-template-columns: 60% 40%;
+      align-items: stretch;
+    }
+    .hero-left {
+      padding: 256px 36px 36px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      z-index: 4;
+    }
+    /* Dual-layer exact seam-clipped headline across the 60% | 40% boundary */
+    .hero-headline-layer {
+      position: absolute;
+      top: 46px;
+      left: 0;
+      right: 0;
+      z-index: 12;
+      pointer-events: none;
+    }
+    .hero-h1 {
+      font-size: clamp(3.4rem, 6.4vw, 5.85rem);
+      font-weight: 900;
+      line-height: 1.01;
+      letter-spacing: -0.045em;
+      padding-left: clamp(36px, 6vw, 96px);
+      white-space: nowrap;
+    }
+    .hero-h1 .line2 {
+      display: block;
+      padding-left: clamp(64px, 11vw, 175px);
+      margin-top: 6px;
+    }
+    .hero-headline-layer.ink-layer {
+      color: var(--ink);
+      clip-path: inset(0 40% 0 0);
+    }
+    .hero-headline-layer.white-layer {
+      color: #ffffff;
+      clip-path: inset(0 0 0 60%);
+      text-shadow: 0 8px 28px rgba(24, 16, 48, 0.25);
+    }
+    .hero-copy-block {
+      max-width: 470px;
+      margin-left: clamp(0px, 5vw, 72px);
+      margin-top: 0;
+    }
+    .hero-copy-block p {
+      font-size: 1.02rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 26px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 26px;
+      border-radius: 999px;
+      background: #121216;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      box-shadow: 0 12px 24px rgba(10, 10, 13, 0.16);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-pill:hover {
+      background: #27272e;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(10, 10, 13, 0.22);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: border-color .18s ease, background .18s ease;
+    }
+    .btn-ghost:hover {
+      border-color: #cbd5e1;
+      background: var(--surface);
+    }
+
+    /* Right Full-Height Iridescent Glass Sphere Art Panel (CSS + SVG, zero external dependency) */
+    .hero-art {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 540px;
+      background:
+        radial-gradient(circle at 22% 18%, #c4b5fd 0%, transparent 45%),
+        radial-gradient(circle at 82% 28%, #f472b6 0%, transparent 48%),
+        radial-gradient(circle at 60% 82%, #fb923c 0%, transparent 50%),
+        radial-gradient(circle at 18% 85%, #818cf8 0%, transparent 52%),
+        linear-gradient(155deg, #6b5b8a 0%, #8e6c9e 42%, #7c5c94 74%, #4c3b6e 100%);
+      box-shadow: 0 28px 60px rgba(76, 59, 110, 0.22);
+    }
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 70% 52%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 46%),
+        linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(15,10,30,0.18) 100%);
+    }
+    .orb-wrap {
+      position: absolute;
+      right: -68px;
+      top: 52%;
+      transform: translateY(-50%);
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 224, 194, 0.62) 14%, rgba(236, 72, 153, 0.58) 38%, rgba(124, 58, 237, 0.78) 66%, rgba(30, 20, 62, 0.94) 100%);
+      box-shadow:
+        inset -28px -32px 60px rgba(24, 12, 54, 0.65),
+        inset 18px 20px 42px rgba(255, 240, 225, 0.68),
+        0 30px 70px rgba(34, 16, 68, 0.42);
+      overflow: hidden;
+    }
+    .orb-swirl {
+      position: absolute;
+      inset: -20%;
+      background:
+        conic-gradient(from 40deg at 52% 48%,
+          rgba(251, 146, 60, 0.65),
+          rgba(232, 121, 249, 0.72),
+          rgba(99, 102, 241, 0.75),
+          rgba(244, 63, 94, 0.55),
+          rgba(251, 191, 36, 0.55),
+          rgba(251, 146, 60, 0.65));
+      filter: blur(22px);
+      mix-blend-mode: screen;
+      opacity: 0.78;
+      transform: rotate(-18deg) scale(1.1);
+    }
+    .orb-glint {
+      position: absolute;
+      top: 44px;
+      left: 62px;
+      width: 118px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0) 72%);
+      transform: rotate(-28deg);
+    }
+    .art-caption {
+      position: absolute;
+      bottom: 22px;
+      left: 22px;
+      right: 22px;
+      background: rgba(15, 15, 22, 0.46);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 12px 15px;
+      color: #fff;
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 3;
+    }
+    .art-caption strong { font-weight: 700; display: block; font-size: 0.84rem; }
+    .art-caption span.dot-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: #86efac;
+    }
+    .art-caption span.dot-live::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    /* Subtle floating launch accent on far left (echoing reference graphic) */
+    .left-accent-badge {
+      position: absolute;
+      left: -6px;
+      bottom: 138px;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+      border: 1px solid #ddd6fe;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 24px rgba(109, 40, 217, 0.14);
+      transform: rotate(-10deg);
+      z-index: 5;
+    }
+
+    /* Metrics Strip */
+    .metrics-bar {
+      max-width: 1200px;
+      margin: 12px auto 0;
+      padding: 26px 40px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .metric strong {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .metric span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Generic Section Layout */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 76px 40px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .section-desc {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+    .f-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .16s ease;
+    }
+    .f-btn.active, .f-btn:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Editorial Product Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #cbd5e1;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.06);
+      background: #fff;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: #334155;
+    }
+    .tag.vinted { color: #007782; border-color: #99f6e4; background: #f0fdfa; }
+    .tag.toko { color: #03ac0e; border-color: #bbf7d0; background: #f0fdf4; }
+    .tag.hot { color: #6d28d9; border-color: #ddd6fe; background: #f5f3ff; }
+    .price-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .card-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .card-links a.primary { color: var(--ink); }
+    .card-links a.secondary { color: var(--muted); font-weight: 600; }
+    .card-links a:hover { text-decoration: underline; }
+
+    /* Custom API & High-Volume Enterprise Section */
+    .enterprise-band {
+      background: #0d0e14;
+      color: #f8fafc;
+      border-radius: 28px;
+      padding: 52px 46px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 42px;
+      align-items: start;
+      position: relative;
+      overflow: hidden;
+    }
+    .enterprise-band::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: -120px;
+      top: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.32) 0%, rgba(236, 72, 153, 0.12) 45%, transparent 70%);
+      pointer-events: none;
+    }
+    .enterprise-band .eyebrow { color: #a78bfa; }
+    .enterprise-band h2 {
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+    .enterprise-band p.lead {
+      color: #94a3b8;
+      font-size: 0.96rem;
+      margin-bottom: 26px;
+    }
+    .ent-list {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .ent-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 15px 18px;
+    }
+    .ent-item strong {
+      display: block;
+      font-size: 0.94rem;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+    .ent-item span {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    /* Interactive Brief Builder Card */
+    .brief-card {
+      background: #161822;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 28px;
+      position: relative;
+      z-index: 2;
+    }
+    .brief-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+    .brief-card p.sub {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-bottom: 18px;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0d0e14;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: #818cf8;
+    }
+    .brief-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0a0a0d;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      flex: 1;
+      min-width: 170px;
+    }
+    .btn-white:hover { background: #e2e8f0; }
+    .btn-dark-out {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: transparent;
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-dark-out:hover { border-color: #fff; color: #fff; }
+    .copy-toast {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #86efac;
+      min-height: 18px;
+    }
+
+    /* Ecosystem & AI Discovery Strip */
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .eco-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      background: #fff;
+    }
+    .eco-card strong { display: block; font-size: 0.96rem; margin-bottom: 6px; }
+    .eco-card p { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; }
+    .eco-card a { font-size: 0.83rem; font-weight: 700; color: var(--accent); }
+
+    .ai-box {
+      margin-top: 28px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .ai-box code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      color: #334155;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 40px 56px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    footer a:hover { color: var(--ink); text-decoration: underline; }
+
+    @media (max-width: 980px) {
+      .topbar { padding: 20px; }
+      .nav { display: none; }
+      .hero-shell { padding: 12px 20px 44px; }
+      .hero-stage { grid-template-columns: 1fr; min-height: auto; gap: 28px; }
+      .hero-headline-layer.ink-layer { position: static; clip-path: none; margin-bottom: 12px; }
+      .hero-headline-layer.white-layer { display: none; }
+      .hero-h1 { padding-left: 0; white-space: normal; font-size: clamp(2.5rem, 10vw, 3.6rem); }
+      .hero-h1 .line2 { padding-left: 0; }
+      .hero-left { padding: 0; }
+      .hero-copy-block { margin-left: 0; margin-top: 12px; }
+      .hero-art { min-height: 300px; }
+      .left-accent-badge { display: none; }
+      .metrics-bar { grid-template-columns: repeat(2, 1fr); padding: 22px 20px; }
+      .section { padding: 52px 20px; }
+      .grid-3, .eco-grid, .enterprise-band { grid-template-columns: 1fr; }
+      .enterprise-band { padding: 32px 22px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="wrap">
-    <nav>
-  <a class="brand" href="./">JiStudio APIs &amp; MCP Hub</a>
-  <div class="nav-links">
-    <a href="shopee-api/">Shopee</a>
-    <a href="tiktok-shop-mcp/">TikTok Shop</a>
-    <a href="solana-x-intel/">Solana &amp; X</a>
-    <a href="skyscanner-flights/">Skyscanner</a>
-    <a href="china-sourcing-1688-goofish/">1688 &amp; Goofish</a>
-    <a href="vinted-scraper/">Vinted</a>
-    <a href="tokopedia-scraper/">Tokopedia</a>
-    <a href="youtube-transcript-mcp/">YouTube MCP</a>
-    <a href="https://github.com/jistudiodev" target="_blank" rel="noopener">GitHub</a>
-  </div>
-</nav>
-    <section class="hero">
-  <div class="badges">
-    <span class="badge green">66 Verified RapidAPI Endpoints · 9.5 Popularity</span>
-    <span class="badge green">25 Public Zero-Proxy Apify Actors</span>
-    <span class="badge">Zero-Dependency Python &amp; Node.js SDKs</span>
-    <span class="badge">Claude / Cursor MCP Servers</span>
-  </div>
-  <h1>Real-Time E-Commerce, Social, Travel &amp; Web3 Data APIs</h1>
-  <p>Structured JSON APIs, runnable zero-dependency <strong>MCP servers</strong>, <strong>Postman v2.1 collections</strong>, and <strong>12 free n8n workflow templates</strong> for Shopee (8 markets), TikTok Shop (22+ countries), Solana/Base X-Intel, 1688, Goofish (闲鱼), Skyscanner, and YouTube Transcripts.</p>
-  <div class="ctas">
-    <a class="btn primary" href="https://github.com/jistudiodev" target="_blank" rel="noopener">Explore GitHub Profile (14 Repos)</a>
-    <a class="btn green" href="https://github.com/jistudiodev/free-n8n-ecommerce-workflows" target="_blank" rel="noopener">12 Free n8n Workflows</a>
-    <a class="btn" href="https://apify.com/jistudio" target="_blank" rel="noopener">Apify Cloud Suite</a>
-  </div>
-</section>
 
-<h2 class="section-title">API Verticals, SDKs &amp; MCP Servers</h2>
-<div class="grid">
-  <div class="card">
-      <div>
-        <div class="meta">18+ EU, UK, US &amp; AU Domains · Zero Proxy @ 256 MB</div>
-        <h3><a href="vinted-scraper/">Vinted Marketplace Scraper &amp; SDK (Buyer Fees &amp; Wardrobes)</a></h3>
-        <p>Extract Vinted catalog listings, true total checkout price with buyer protection fees, sizes, conditions, full descriptions, seller wardrobes &amp; brand directories across 18+ countries.</p>
-      </div>
-      <div class="ctas">
-        <a class="btn primary" href="vinted-scraper/">Docs &amp; Code →</a>
-        <a class="btn" href="https://apify.com/jistudio/vinted-scraper" target="_blank" rel="noopener">Apify Actor</a>
-      </div>
-    </div><div class="card">
-      <div>
-        <div class="meta">Indonesia IDR · Classic + 64-Bit Official Stores · Reviews</div>
-        <h3><a href="tokopedia-scraper/">Tokopedia Indonesia Scraper &amp; SDK (Prices, Sold Counts &amp; SKUs)</a></h3>
-        <p>Zero-proxy Tokopedia search, IDR pricing, parsed &quot;rb+&quot; sold counts, variant SKUs, classic &amp; 64-bit Official Store catalogs, and privacy-masked buyer reviews.</p>
-      </div>
-      <div class="ctas">
-        <a class="btn primary" href="tokopedia-scraper/">Docs &amp; Code →</a>
-        <a class="btn" href="https://apify.com/jistudio/tokopedia-scraper" target="_blank" rel="noopener">Apify Actor</a>
-      </div>
-    </div><div class="card">
-      <div>
-        <div class="meta">8 Markets (VN/ID/TH/PH/MY/SG/TW/BR) · Exact Unrounded Sold Count</div>
-        <h3><a href="shopee-api/">Shopee Global API, Python/Node SDK &amp; MCP Server (8 Markets)</a></h3>
-        <p>Extract exact unrounded Shopee sold counts, monthly sales velocity, live prices, Live bags, batch 20 SKUs &amp; affiliate links across VN, ID, TH, PH, MY, SG, TW, and BR. Zero cookies.</p>
-      </div>
-      <div class="ctas">
-        <a class="btn primary" href="shopee-api/">Docs &amp; Code →</a>
-        <a class="btn" href="https://github.com/jistudiodev/shopee-api-sdk" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div><div class="card">
-      <div>
-        <div class="meta">43 Live Endpoints · 22+ Countries</div>
-        <h3><a href="tiktok-shop-mcp/">TikTok &amp; TikTok Shop API (43 Endpoints) + Remote &amp; Stdio MCP Server</a></h3>
-        <p>43 live TikTok &amp; TikTok Shop endpoints across 22+ countries: no-watermark HD MP4, Whisper VTT transcripts, TikTok Shop SKUs, sellers, trending US/SEA keywords &amp; MCP server.</p>
-      </div>
-      <div class="ctas">
-        <a class="btn primary" href="tiktok-shop-mcp/">Docs &amp; Code →</a>
-        <a class="btn" href="https://github.com/jistudiodev/tiktok-shop-mcp" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div><div class="card">
-      <div>
-        <div class="meta">4-in-1 Token + X Audit · Solana &amp; Base Chains</div>
-        <h3><a href="solana-x-intel/">Solana &amp; Base Pump.fun Token X-Intel &amp; Twitter (X) API SDK</a></h3>
-        <p>4-in-1 Solana &amp; Base token contract audit (live price, FDV, multi-DEX liquidity, holder risk, X profile momentum) plus zero-cookie Twitter (X) tweets, timelines &amp; thread unrolling.</p>
-      </div>
-      <div class="ctas">
-        <a class="btn primary" href="solana-x-intel/">Docs &amp; Code →</a>
-        <a class="btn" href="https://github.com/jistudiodev/solana-x-intel-sdk" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div><div class="card">
-      <div>
-        <div class="meta">Multi-Airline Live Fares · Economy to First Class</div>
-        <h3><a href="skyscanner-flights/">Skyscanner Multi-Airline Flight Search API, SDK &amp; Fare Alert</a></h3>
-        <p>Live multi-airline Skyscanner flight search, one-way &amp; round-trip fare comparison, cabin classes, and automated n8n airfare price-drop alerts via Apify Cloud.</p>
-      </div>
-      <div class="ctas">
-        <a class="btn primary" href="skyscanner-flights/">Docs &amp; Code →</a>
-        <a class="btn" href="https://github.com/jistudiodev/skyscanner-flights-sdk" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div><div class="card">
-      <div>
-        <div class="meta">1688 Wholesale + MOQ · Goofish / Xianyu (闲鱼)</div>
-        <h3><a href="china-sourcing-1688-goofish/">1688 Wholesale, Goofish (Xianyu / 闲鱼), AliExpress &amp; Lazada API SDK</a></h3>
-        <p>Bilingual (EN/中文) Python &amp; Node.js SDK + n8n templates for comparing 1688 China factory wholesale prices, Goofish (闲鱼) resale comps, AliExpress retail &amp; Lazada SEA.</p>
-      </div>
-      <div class="ctas">
-        <a class="btn primary" href="china-sourcing-1688-goofish/">Docs &amp; Code →</a>
-        <a class="btn" href="https://github.com/jistudiodev/china-ecommerce-sourcing-sdk" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div><div class="card">
-      <div>
-        <div class="meta">Zero Cloud-IP Blocks · Plaintext + JSON + .SRT</div>
-        <h3><a href="youtube-transcript-mcp/">YouTube Transcript, SRT &amp; Viral Heatmap MCP Server (Cloud-IP Safe)</a></h3>
-        <p>Extract multi-language YouTube transcripts, millisecond JSON segments, .SRT captions, Top-5 Most-Replayed viral heatmap peaks &amp; cloud MP4/M4A downloads without cloud IP blocks.</p>
-      </div>
-      <div class="ctas">
-        <a class="btn primary" href="youtube-transcript-mcp/">Docs &amp; Code →</a>
-        <a class="btn" href="https://github.com/jistudiodev/youtube-transcript-mcp" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-</div>
+  <!-- Minimal Studio Navigation -->
+  <header class="topbar">
+    <a class="logo" href="./">
+      <span class="logo-mark">Ji</span>
+      <span>JiStudio<span class="sub">Data &amp; API Engineering</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#top">Home</a>
+      <a href="#apis">Live APIs</a>
+      <a href="#custom">Custom &amp; High-Volume</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#custom">Contact</a>
+    </nav>
+    <a class="nav-circle" href="https://apify.com/jistudio" target="_blank" rel="noopener" title="Open Apify Store">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+    </a>
+  </header>
 
-<h2 class="section-title">Quick Resources for Developers &amp; AI Agents</h2>
-<div class="grid">
-  <div class="card">
-    <div>
-      <div class="meta">12 Plug-and-Play JSON Templates</div>
-      <h3>Free n8n E-Commerce &amp; Web3 Workflows</h3>
-      <p>Import-ready n8n templates with inline Sticky Notes for Shopee price tracking, TikTok Shop viral keywords, 1688 margin finder, Goofish arbitrage, Solana radar &amp; YouTube RAG.</p>
+  <!-- Editorial Split Hero -->
+  <main id="top" class="hero-shell">
+    <div class="left-accent-badge" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
     </div>
-    <a class="btn primary" href="https://github.com/jistudiodev/free-n8n-ecommerce-workflows" target="_blank" rel="noopener">Download n8n JSONs →</a>
-  </div>
-  <div class="card">
-    <div>
-      <div class="meta">66 Verified REST Endpoints</div>
-      <h3>Postman Collection v2.1 Pack</h3>
-      <p>1-click import collections for Shopee Global (13 routes), TikTok &amp; TikTok Shop (43 routes), and Twitter/X + Solana X-Intel (10 routes) with pre-configured variables.</p>
+
+    <div class="hero-stage">
+      <!-- Dual-layer seam-split display headline (jet black on white, pure white over art panel) -->
+      <div class="hero-headline-layer ink-layer">
+        <h1 class="hero-h1">
+          We make your data
+          <span class="line2">pipeline a reality</span>
+        </h1>
+      </div>
+      <div class="hero-headline-layer white-layer" aria-hidden="true">
+        <div class="hero-h1">
+          We make your data
+          <span class="line2">pipeline a reality</span>
+        </div>
+      </div>
+
+      <div class="hero-left">
+        <div class="hero-copy-block">
+          <p>
+            At <strong>JiStudio</strong>, we engineer ultra-lightweight, zero-proxy commerce scrapers,
+            structured JSON APIs, and bespoke high-volume data pipelines. Run our <strong>25+ public
+            Apify actors</strong> at 256 MB RAM with $0 start fee — or commission a dedicated private API built to your exact schema.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-pill" href="#custom">
+              Request Custom / High-Volume API
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+            <a class="btn-ghost" href="https://apify.com/jistudio" target="_blank" rel="noopener">
+              Explore 25 Live Actors
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="JiStudio iridescent data orb showcase">
+        <div class="orb-wrap">
+          <div class="orb-swirl"></div>
+          <div class="orb-glint"></div>
+        </div>
+        <div class="art-caption">
+          <div>
+            <strong>Zero-Proxy 256 MB Cloud Engine</strong>
+            <span>Vinted · Tokopedia · Shopee · TikTok · 1688</span>
+          </div>
+          <span class="dot-live">200 OK · 2–6s</span>
+        </div>
+      </div>
     </div>
-    <a class="btn" href="https://github.com/jistudiodev/shopee-api-sdk/tree/main/postman" target="_blank" rel="noopener">Browse Collections →</a>
-  </div>
-  <div class="card">
-    <div>
-      <div class="meta">Curated 2026 Developer Index</div>
-      <h3>Awesome E-Commerce &amp; Social APIs</h3>
-      <p>Neutral reference index comparing structured JSON APIs, MCP servers, and n8n automation workflows across SEA, China, and global markets.</p>
+  </main>
+
+  <!-- Verified Telemetry Strip -->
+  <section class="metrics-bar" aria-label="Studio metrics">
+    <div class="metric">
+      <strong>25+</strong>
+      <span>Public Zero-Proxy Apify Actors</span>
     </div>
-    <a class="btn" href="https://github.com/jistudiodev/awesome-ecommerce-social-apis" target="_blank" rel="noopener">Open Catalog →</a>
-  </div>
-</div>
-    <footer>
-      <span>© 2026 JiStudio — MIT-licensed Open-Source SDKs, MCP Servers &amp; n8n Templates</span>
-      <span><a href="https://github.com/jistudiodev">GitHub</a> · <a href="https://apify.com/jistudio">Apify Store</a> · <a href="https://rapidapi.com/Techssss/api/shopee-e-commerce-live-affiliate-intelligence">RapidAPI Hub</a> · <a href="https://jistudiodev.github.io/sitemap.xml">Sitemap</a> · <a href="https://jistudiodev.github.io/llms.txt">llms.txt</a></span>
-    </footer>
-  </div>
+    <div class="metric">
+      <strong>~50–80 MB</strong>
+      <span>Measured Peak Container RAM</span>
+    </div>
+    <div class="metric">
+      <strong>$0 Start</strong>
+      <span>Transparent Pay-Per-Event Pricing</span>
+    </div>
+    <div class="metric">
+      <strong>100%</strong>
+      <span>Cloud QA Verified &amp; PII-Safe Output</span>
+    </div>
+  </section>
+
+  <!-- Live APIs & Scrapers Directory -->
+  <section id="apis" class="section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Production Fleet</div>
+        <h2 class="section-title">Ready-to-Run Market Intelligence APIs</h2>
+      </div>
+      <p class="section-desc">
+        Every actor runs without browser overhead or mandatory proxies, exports JSON/CSV/Excel, and pairs with MIT-licensed Python/Node SDKs &amp; n8n workflows.
+      </p>
+    </div>
+
+    <div class="filter-row" role="tablist" aria-label="Filter APIs">
+      <button class="f-btn active" data-cat="all">All Flagships</button>
+      <button class="f-btn" data-cat="ecommerce">E-Commerce &amp; Resale</button>
+      <button class="f-btn" data-cat="social">Social &amp; Video</button>
+      <button class="f-btn" data-cat="sourcing">China Sourcing</button>
+      <button class="f-btn" data-cat="enterprise">Travel &amp; B2B Intel</button>
+    </div>
+
+    <div class="grid-3" id="apiGrid">
+      <article class="card" data-cat="ecommerce">
+        <div>
+          <div class="card-top">
+            <span class="tag vinted">New · 18+ Countries</span>
+            <span class="price-pill">$2.00→$1.30 / 1K</span>
+          </div>
+          <h3>Vinted Marketplace Scraper</h3>
+          <p>EU, UK, US &amp; AU catalog search, buyer protection <code>serviceFee</code> &amp; exact <code>totalPrice</code>, HD photos, seller wardrobes &amp; brand directories in 2–4s.</p>
+        </div>
+        <div class="card-links">
+          <a class="primary" href="https://apify.com/jistudio/vinted-scraper" target="_blank" rel="noopener">Run on Apify ↗</a>
+          <a class="secondary" href="vinted-scraper/">Docs</a>
+          <a class="secondary" href="https://github.com/jistudiodev/vinted-scraper-api" target="_blank" rel="noopener">GitHub SDK</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="ecommerce">
+        <div>
+          <div class="card-top">
+            <span class="tag toko">New · Indonesia IDR</span>
+            <span class="price-pill">$1.50→$0.975 / 1K</span>
+          </div>
+          <h3>Tokopedia Indonesia Scraper</h3>
+          <p>HTTP/2 GraphQL + Apollo PDP: IDR pricing, parsed <code>"rb+"</code> sold counts, classic &amp; 64-bit Official Store IDs, SKU variants &amp; privacy-masked reviews.</p>
+        </div>
+        <div class="card-links">
+          <a class="primary" href="https://apify.com/jistudio/tokopedia-scraper" target="_blank" rel="noopener">Run on Apify ↗</a>
+          <a class="secondary" href="tokopedia-scraper/">Docs</a>
+          <a class="secondary" href="https://github.com/jistudiodev/tokopedia-scraper-api" target="_blank" rel="noopener">GitHub SDK</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="ecommerce">
+        <div>
+          <div class="card-top">
+            <span class="tag hot">8 SEA &amp; LATAM Markets</span>
+            <span class="price-pill">$0.95→$0.65 / 1K</span>
+          </div>
+          <h3>Shopee Global Scraper &amp; MCP</h3>
+          <p>Exact unrounded <code>historical_sold</code>, true discount math, multi-image HD galleries, shop profiles, Live bags &amp; affiliate analytics across 8 markets.</p>
+        </div>
+        <div class="card-links">
+          <a class="primary" href="https://apify.com/jistudio/shopee-scraper" target="_blank" rel="noopener">Run on Apify ↗</a>
+          <a class="secondary" href="shopee-api/">Docs</a>
+          <a class="secondary" href="https://github.com/jistudiodev/shopee-mcp-server" target="_blank" rel="noopener">MCP Server</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="social">
+        <div>
+          <div class="card-top">
+            <span class="tag">22+ Countries · 43 Routes</span>
+            <span class="price-pill">$1.80→$1.20 / 1K</span>
+          </div>
+          <h3>TikTok &amp; TikTok Shop Scraper</h3>
+          <p>SEA, US &amp; UK shop cart product anchors, resolved shop names, viral keywords, Whisper transcripts, and clean HD MP4 metadata with MCP support.</p>
+        </div>
+        <div class="card-links">
+          <a class="primary" href="https://apify.com/jistudio/tiktok-shop-scraper" target="_blank" rel="noopener">Run on Apify ↗</a>
+          <a class="secondary" href="tiktok-shop-mcp/">Docs</a>
+          <a class="secondary" href="https://github.com/jistudiodev/tiktok-shop-mcp" target="_blank" rel="noopener">GitHub MCP</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="sourcing">
+        <div>
+          <div class="card-top">
+            <span class="tag">China B2B &amp; C2C</span>
+            <span class="price-pill">$0.95–$2.00 / 1K</span>
+          </div>
+          <h3>1688 Wholesale &amp; Goofish (闲鱼)</h3>
+          <p>Bilingual EN/中文 factory MOQ &amp; wholesale tiers on 1688 plus fresh Goofish resale pools with <code>wantCount</code>, seller credit levels &amp; good-rate metrics.</p>
+        </div>
+        <div class="card-links">
+          <a class="primary" href="https://apify.com/jistudio/1688-wholesale-scraper" target="_blank" rel="noopener">1688 ↗</a>
+          <a class="primary" href="https://apify.com/jistudio/goofish-xianyu-scraper" target="_blank" rel="noopener">Goofish ↗</a>
+          <a class="secondary" href="https://github.com/jistudiodev/china-ecommerce-sourcing-sdk" target="_blank" rel="noopener">SDK</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="ecommerce">
+        <div>
+          <div class="card-top">
+            <span class="tag">Global DTC Intel</span>
+            <span class="price-pill">$0.75 / 1K SKUs</span>
+          </div>
+          <h3>Shopify Store Spy &amp; Apps Detector</h3>
+          <p>Extract full Shopify catalogs, SKU variants, bestseller rankings, storefront themes, and detect 50+ installed Shopify marketing &amp; ops apps.</p>
+        </div>
+        <div class="card-links">
+          <a class="primary" href="https://apify.com/jistudio/shopify-store-products-spy" target="_blank" rel="noopener">Run on Apify ↗</a>
+          <a class="secondary" href="https://github.com/jistudiodev/apify-ecommerce-scrapers" target="_blank" rel="noopener">Unified SDK</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="enterprise">
+        <div>
+          <div class="card-top">
+            <span class="tag">Travel &amp; Hospitality</span>
+            <span class="price-pill">$1.20–$1.50 / 1K</span>
+          </div>
+          <h3>Airbnb Stays &amp; Skyscanner Flights</h3>
+          <p>Zero-browser Airbnb pricing &amp; 48-field room details paired with live multi-airline Skyscanner fare search, calendar prices &amp; route alerts.</p>
+        </div>
+        <div class="card-links">
+          <a class="primary" href="https://apify.com/jistudio/airbnb-listings-prices-scraper" target="_blank" rel="noopener">Airbnb ↗</a>
+          <a class="primary" href="https://apify.com/jistudio/skyscanner-flights-scraper" target="_blank" rel="noopener">Skyscanner ↗</a>
+          <a class="secondary" href="skyscanner-flights/">Docs</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="social">
+        <div>
+          <div class="card-top">
+            <span class="tag">Cloud-IP Safe · RAG</span>
+            <span class="price-pill">$0.35–$1.50 / 1K</span>
+          </div>
+          <h3>YouTube Heatmap MCP &amp; X / Solana</h3>
+          <p>Multi-language YouTube transcripts, `.SRT` captions &amp; Top-5 Most-Replayed peaks alongside zero-cookie Twitter (X) &amp; Solana/Base token analytics.</p>
+        </div>
+        <div class="card-links">
+          <a class="primary" href="https://apify.com/jistudio/youtube-transcript-scraper" target="_blank" rel="noopener">YouTube ↗</a>
+          <a class="primary" href="https://apify.com/jistudio/twitter-scraper" target="_blank" rel="noopener">Twitter/X ↗</a>
+          <a class="secondary" href="youtube-transcript-mcp/">Docs</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="enterprise">
+        <div>
+          <div class="card-top">
+            <span class="tag hot">Enterprise Datasets</span>
+            <span class="price-pill">$0.12–$25 / 1K</span>
+          </div>
+          <h3>B2B Intent, App ASO, Gov &amp; Biotech</h3>
+          <p>App Store &amp; Google Play reviews ($0.12/1K), SEC Form D &amp; YC 6,400+ startups, SAM.gov &amp; EU Tenders, ClinicalTrials/OpenFDA, Redfin &amp; Off-Market Permits.</p>
+        </div>
+        <div class="card-links">
+          <a class="primary" href="https://apify.com/jistudio" target="_blank" rel="noopener">Browse All 25 Actors ↗</a>
+          <a class="secondary" href="llms.txt">llms.txt Spec</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Custom API, Dedicated High-Volume & Private Engineering Band -->
+  <section id="custom" class="section" style="padding-top: 20px;">
+    <div class="enterprise-band">
+      <div>
+        <div class="eyebrow">Custom Engineering &amp; High Volume</div>
+        <h2>Need a private API or millions of records per month?</h2>
+        <p class="lead">
+          Pay-Per-Event on Apify is ideal for instant testing and daily jobs. When your team scales past
+          <strong>500K–50M+ requests/month</strong> or needs a custom connector for a regional platform,
+          work directly with JiStudio on dedicated infrastructure.
+        </p>
+
+        <div class="ent-list">
+          <div class="ent-item">
+            <strong>1. High-Volume Flat-Rate &amp; Dedicated Endpoints</strong>
+            <span>Predictable monthly pricing (40–70% lower unit cost at scale), dedicated Cloudflare Workers or private Apify Actors, custom concurrency &amp; webhook streaming.</span>
+          </div>
+          <div class="ent-item">
+            <strong>2. Custom Scraper &amp; Protocol Builds (3–7 Days)</strong>
+            <span>Need a niche marketplace, custom GraphQL schema, multi-country catalog sync, or brand price-protection feed not listed on the Store? We build and verify to your exact JSON contract.</span>
+          </div>
+          <div class="ent-item">
+            <strong>3. Self-Hosted Source Kit &amp; Private MCP / n8n Pipelines</strong>
+            <span>Deploy inside your own AWS/GCP/Cloudflare account with zero third-party data retention, custom Claude/Cursor MCP tools, or production n8n orchestration.</span>
+          </div>
+        </div>
+
+        <p style="font-size:0.82rem; color:#64748b;">
+          Strict public-data scope: all custom projects operate strictly on publicly visible endpoints with PII minimization and compliance hygiene.
+        </p>
+      </div>
+
+      <!-- Interactive Custom Inquiry Composer (Zero Backend, Works 100% on GitHub Pages) -->
+      <div class="brief-card">
+        <h3>Scope Your Custom API or Volume Plan</h3>
+        <p class="sub">Fill in 30 seconds — generates a structured brief you can submit directly via GitHub Inquiry or copy to send anywhere.</p>
+
+        <div class="field">
+          <label for="reqType">Engagement Type</label>
+          <select id="reqType">
+            <option value="High-Volume Flat-Rate Plan (500K–50M+ items/mo)">High-Volume Flat-Rate Plan (500K–50M+ items/mo)</option>
+            <option value="Custom Private Scraper / New Marketplace API">Custom Private Scraper / New Marketplace API</option>
+            <option value="Self-Hosted Source Code License (Cloudflare / Docker)">Self-Hosted Source Code License (Cloudflare / Docker)</option>
+            <option value="Custom n8n / Claude MCP Data Pipeline">Custom n8n / Claude MCP Data Pipeline</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="reqTarget">Target Platform(s) or Actor Name</label>
+          <input id="reqTarget" type="text" placeholder="e.g. Vinted EU + Tokopedia ID, or custom regional site..." />
+        </div>
+
+        <div class="field">
+          <label for="reqVol">Estimated Monthly Volume &amp; Delivery Format</label>
+          <input id="reqVol" type="text" placeholder="e.g. 2M listings/month via REST API / Webhook / Parquet" />
+        </div>
+
+        <div class="field">
+          <label for="reqNotes">Required Fields, Markets or SLA Notes</label>
+          <textarea id="reqNotes" rows="3" placeholder="e.g. Hourly price + stock updates across UK/FR/DE, Slack alerts, dedicated endpoint..."></textarea>
+        </div>
+
+        <div class="brief-actions">
+          <button type="button" class="btn-white" id="openGhIssue">
+            Submit Project Brief ↗
+          </button>
+          <button type="button" class="btn-dark-out" id="copyBriefBtn">
+            Copy Brief
+          </button>
+          <a class="btn-dark-out" href="https://apify.com/jistudio" target="_blank" rel="noopener">
+            Apify Profile
+          </a>
+        </div>
+        <div class="copy-toast" id="copyToast" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open-Source Developer & AI Ecosystem -->
+  <section id="ecosystem" class="section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Open-Source Ecosystem</div>
+        <h2 class="section-title">SDKs, MCP Servers, Sample Datasets &amp; n8n</h2>
+      </div>
+      <p class="section-desc">
+        Everything is published across standard developer registries so engineers and AI coding assistants can integrate in minutes.
+      </p>
+    </div>
+
+    <div class="eco-grid">
+      <div class="eco-card">
+        <strong>PyPI Python SDKs</strong>
+        <p>Zero-dependency clients: <code>vinted-apify-sdk</code>, <code>tokopedia-apify-sdk</code>, <code>jistudio-apify-suite</code> &amp; 6 more.</p>
+        <a href="https://pypi.org/project/jistudio-apify-suite/" target="_blank" rel="noopener">Browse PyPI ↗</a>
+      </div>
+      <div class="eco-card">
+        <strong>12 Free n8n Workflows</strong>
+        <p>Import-ready JSONs for Vinted deals, Tokopedia prices, Shopee exact sold counts, TikTok Shop &amp; 1688.</p>
+        <a href="https://github.com/jistudiodev/free-n8n-ecommerce-workflows" target="_blank" rel="noopener">Download JSONs ↗</a>
+      </div>
+      <div class="eco-card">
+        <strong>5 MCP Servers</strong>
+        <p>Claude Desktop &amp; Cursor `stdio` JSON-RPC 2.0 servers for Vinted, Tokopedia, Shopee, TikTok &amp; YouTube.</p>
+        <a href="https://github.com/jistudiodev" target="_blank" rel="noopener">All 16 GitHub Repos ↗</a>
+      </div>
+      <div class="eco-card">
+        <strong>Live Sample Datasets</strong>
+        <p>650+ real public sample rows across Vinted EU/UK, Tokopedia ID (incl. masked reviews) &amp; Shopee SEA.</p>
+        <a href="https://huggingface.co/jistudiodev" target="_blank" rel="noopener">Hugging Face ↗</a> &nbsp;·&nbsp; <a href="https://www.kaggle.com/jistudio" target="_blank" rel="noopener">Kaggle ↗</a>
+      </div>
+    </div>
+
+    <div class="ai-box">
+      <div>
+        <strong style="display:block; font-size:0.94rem; margin-bottom:4px;">Machine-Readable AI Spec (`llms.txt`)</strong>
+        <span style="font-size:0.84rem; color:var(--muted);">Point Claude, ChatGPT, Perplexity or Cursor here for verified actor slugs, RAM limits &amp; PPE rates:</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <code>https://jistudiodev.github.io/llms.txt</code>
+        <button type="button" class="btn-ghost" id="copyLlmsBtn" style="padding:9px 15px; font-size:0.82rem; cursor:pointer;">Copy URL</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 JiStudio — Independent Public-Data Engineering Studio · MIT-licensed SDKs &amp; Templates</span>
+    <span>
+      <a href="https://apify.com/jistudio" target="_blank" rel="noopener">Apify Store</a> ·
+      <a href="https://github.com/jistudiodev" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://dev.to/jistudiodev" target="_blank" rel="noopener">Dev.to</a> ·
+      <a href="https://huggingface.co/jistudiodev" target="_blank" rel="noopener">Hugging Face</a> ·
+      <a href="https://www.kaggle.com/jistudio" target="_blank" rel="noopener">Kaggle</a> ·
+      <a href="sitemap.xml">Sitemap</a> ·
+      <a href="llms.txt">llms.txt</a>
+    </span>
+  </footer>
+
+  <script>
+    // Category Filter
+    document.querySelectorAll(".f-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".f-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        document.querySelectorAll("#apiGrid .card").forEach((card) => {
+          card.style.display = (cat === "all" || card.dataset.cat === cat) ? "flex" : "none";
+        });
+      });
+    });
+
+    function buildBriefText() {
+      const type = document.getElementById("reqType").value;
+      const target = document.getElementById("reqTarget").value.trim() || "(Specify target marketplace / actor)";
+      const vol = document.getElementById("reqVol").value.trim() || "(Specify monthly volume & format)";
+      const notes = document.getElementById("reqNotes").value.trim() || "(Additional schema, markets, or SLA requirements)";
+      return [
+        "### JiStudio Custom API / High-Volume Inquiry",
+        `- **Type**: ${type}`,
+        `- **Target Platform(s)**: ${target}`,
+        `- **Monthly Volume & Format**: ${vol}`,
+        `- **Requirements**: ${notes}`,
+      ].join("\n");
+    }
+
+    document.getElementById("openGhIssue").addEventListener("click", () => {
+      const type = document.getElementById("reqType").value;
+      const target = document.getElementById("reqTarget").value.trim() || "Custom API";
+      const title = encodeURIComponent(`[Inquiry] ${type.split("(")[0].trim()} — ${target}`);
+      const body = encodeURIComponent(buildBriefText());
+      window.open(`https://github.com/jistudiodev/jistudiodev/issues/new?title=${title}&body=${body}`, "_blank", "noopener");
+    });
+
+    document.getElementById("copyBriefBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildBriefText());
+        document.getElementById("copyToast").textContent = "Structured brief copied — ready to paste anywhere.";
+      } catch {
+        document.getElementById("copyToast").textContent = "Copy blocked by browser; use Submit Project Brief instead.";
+      }
+    });
+
+    document.getElementById("copyLlmsBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("https://jistudiodev.github.io/llms.txt");
+        document.getElementById("copyLlmsBtn").textContent = "Copied!";
+        setTimeout(() => { document.getElementById("copyLlmsBtn").textContent = "Copy URL"; }, 1800);
+      } catch {}
+    });
+  </script>
 </body>
 </html>

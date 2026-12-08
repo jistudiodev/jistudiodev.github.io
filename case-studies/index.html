@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Engineering Case Studies &amp; Cloud QA Benchmarks — JiStudio</title>
+  <meta name="description" content="Measured 256 MB Cloud QA benchmarks and production architecture teardowns for Vinted 18+ EU/UK markets, Tokopedia 64-bit stores, TikTok Shop cart anchors, and Shopee 8-country analytics." />
+  <link rel="canonical" href="https://jistudiodev.github.io/case-studies/" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <style>
+    .cs-card { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
+    .cs-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 22px; padding: 14px; background: var(--surface); border-radius: 14px; border: 1px solid var(--line); }
+    .cs-metrics strong { display: block; font-size: 1.05rem; font-weight: 800; color: var(--ink); font-family: "JetBrains Mono", monospace; }
+    .cs-metrics span { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .cs-card h2 { font-size: 1.32rem; font-weight: 900; letter-spacing: -0.025em; margin-bottom: 10px; line-height: 1.22; }
+    .cs-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 12px; }
+    .cs-bullets { margin: 0 0 20px 18px; color: #334155; font-size: 0.87rem; display: flex; flex-direction: column; gap: 6px; }
+    .bench-table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 0.88rem; }
+    .bench-table th, .bench-table td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+    .bench-table th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--surface); }
+    .bench-table td.mono { font-family: "JetBrains Mono", monospace; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <a class="logo" href="../">
+        <img class="logo-img" src="../assets/logo.png" alt="JiStudio" width="38" height="38" />
+        <span>JiStudio<span class="sub">Data &amp; API Engineering</span></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../catalog/">API Catalog</a>
+        <a href="../pricing/">Pricing</a>
+        <a href="./" class="active">Case Studies</a>
+        <a href="../legal/">Compliance</a>
+      </nav>
+      <a class="nav-cta" href="../#custom">Custom API ↗</a>
+    </header>
+  </div>
+
+  <section class="page-hero">
+    <div class="eyebrow">Measured Production Telemetry</div>
+    <h1 class="page-title">Engineering Case Studies &amp; Benchmarks</h1>
+    <p class="page-lead">
+      Every metric below was measured on live AWS US-East Apify Cloud runs at a hard <strong>256 MB RAM container cap</strong> with zero mandatory proxies and 100% automated QA verification.
+    </p>
+  </section>
+
+  <main class="wrap">
+    <div class="grid-2">
+      <article class="cs-card">
+        <div>
+          <div class="card-top">
+            <span class="tag vinted">Resale · 18+ Markets</span>
+            <span class="price-pill">100/100 QA PASS</span>
+          </div>
+          <h2>Vinted 18-Country Catalog Streaming in 54 MB RAM (No Headless Chrome)</h2>
+          <p>Eliminated 256 MB OOM crashes by replacing heavy DOM/regex parsing with a linear C-accelerated <code>json.JSONDecoder.raw_decode</code> Next.js RSC stream parser and 7-profile TLS session rotation.</p>
+          <div class="cs-metrics">
+            <div><strong>54.2 MB</strong><span>Peak RAM</span></div>
+            <div><strong>3.6–4.7s</strong><span>Cloud Runtime</span></div>
+            <div><strong>18+</strong><span>EU/UK/US/AU</span></div>
+          </div>
+          <ul class="cs-bullets">
+            <li>Reconciles exact <code>price</code> + buyer protection <code>serviceFee</code> = <code>totalPrice</code> across EUR/GBP/USD/PLN/CZK.</li>
+            <li>Zero duplicates, zero email PII leaks, strict SSRF host validation across 18 domains.</li>
+          </ul>
+        </div>
+        <div class="card-links">
+          <a href="https://apify.com/jistudio/vinted-scraper" target="_blank" rel="noopener">Run Actor ↗</a>
+          <a class="secondary" href="../vinted-scraper/">Full Docs</a>
+          <a class="secondary" href="https://huggingface.co/datasets/jistudiodev/vinted-eu-uk-fashion-resale-2026" target="_blank" rel="noopener">240-Row Sample Dataset</a>
+        </div>
+      </article>
+
+      <article class="cs-card">
+        <div>
+          <div class="card-top">
+            <span class="tag toko">Indonesia · GraphQL + SSR</span>
+            <span class="price-pill">100/100 QA PASS</span>
+          </div>
+          <h2>Tokopedia 64-Bit Official Store Hydration &amp; Privacy-Masked Reviews</h2>
+          <p>Combined HTTP/2 GraphQL search with isolated-session Apollo PDP extraction and pure-GraphQL review fallback so AWS datacenter IPs resolve both classic and 64-bit Official Store IDs cleanly.</p>
+          <div class="cs-metrics">
+            <div><strong>48.6 MB</strong><span>Peak RAM</span></div>
+            <div><strong>2.6–4.6s</strong><span>Cloud Runtime</span></div>
+            <div><strong>0 PII</strong><span>Auto-Masked</span></div>
+          </div>
+          <ul class="cs-bullets">
+            <li>Normalizes Indonesian sold counts (<code>"3rb+ terjual"</code> → <code>3000</code>) and multi-SKU variant matrices.</li>
+            <li>Automatically masks reviewer names (<code>M***a</code>) and redacts phone/email patterns on ingest.</li>
+          </ul>
+        </div>
+        <div class="card-links">
+          <a href="https://apify.com/jistudio/tokopedia-scraper" target="_blank" rel="noopener">Run Actor ↗</a>
+          <a class="secondary" href="../tokopedia-scraper/">Full Docs</a>
+          <a class="secondary" href="https://huggingface.co/datasets/jistudiodev/tokopedia-indonesia-ecommerce-2026" target="_blank" rel="noopener">290-Row Sample Dataset</a>
+        </div>
+      </article>
+
+      <article class="cs-card">
+        <div>
+          <div class="card-top">
+            <span class="tag hot">Social Commerce · 22+ Markets</span>
+            <span class="price-pill">35/35 Batch PASS</span>
+          </div>
+          <h2>Multi-Country TikTok Shop Video Cart Anchor &amp; Seller Name Resolution</h2>
+          <p>Resolved missing SEA/ID affiliate cart cards across US, UK, ID, VN, MY, TH &amp; PH by hydrating <code>type: 35</code> product anchors and mapping 64-bit <code>seller_id</code> directly to storefront <code>shop_name</code>.</p>
+          <div class="cs-metrics">
+            <div><strong>65 MB</strong><span>Peak RAM</span></div>
+            <div><strong>35 / 35</strong><span>Mixed Batch</span></div>
+            <div><strong>22+</strong><span>Countries</span></div>
+          </div>
+          <ul class="cs-bullets">
+            <li>Dynamic timeout budgeting bounded cleanly inside <code>APIFY_TIMEOUT_AT</code> for large batches.</li>
+            <li>Exposes top-level <code>product_id</code>, <code>shop_name</code> &amp; full <code>cart_products</code> array on every video row.</li>
+          </ul>
+        </div>
+        <div class="card-links">
+          <a href="https://apify.com/jistudio/tiktok-shop-scraper" target="_blank" rel="noopener">Run Actor ↗</a>
+          <a class="secondary" href="../tiktok-shop-mcp/">MCP Docs</a>
+        </div>
+      </article>
+
+      <article class="cs-card">
+        <div>
+          <div class="card-top">
+            <span class="tag">8 SEA &amp; LATAM Markets</span>
+            <span class="price-pill">368+ Cloud Runs</span>
+          </div>
+          <h2>Shopee 8-Country True Discount Math &amp; Unrounded Sold Counts</h2>
+          <p>Audited and eliminated phantom <code>100%</code> discounts caused by anonymous <code>$0.01</code> first-order bait promos, delivering honest <code>stock</code>, unrounded <code>historical_sold</code>, and 2–10 HD gallery photos.</p>
+          <div class="cs-metrics">
+            <div><strong>55 MB</strong><span>Peak RAM</span></div>
+            <div><strong>8</strong><span>SG/VN/ID/BR+</span></div>
+            <div><strong>9–10</strong><span>HD Photos/SKU</span></div>
+          </div>
+          <ul class="cs-bullets">
+            <li>Zero-cookie shop username routing (<code>shopee.vn/guardian_officialstore</code>) with follower &amp; rating hydration.</li>
+            <li>Includes open-source <code>shopee-mcp-server</code> for Claude Desktop &amp; Cursor.</li>
+          </ul>
+        </div>
+        <div class="card-links">
+          <a href="https://apify.com/jistudio/shopee-scraper" target="_blank" rel="noopener">Run Actor ↗</a>
+          <a class="secondary" href="../shopee-api/">Full Docs</a>
+          <a class="secondary" href="https://huggingface.co/datasets/jistudiodev/shopee-sea-top-products-2026" target="_blank" rel="noopener">120-Row Sample Dataset</a>
+        </div>
+      </article>
+    </div>
+
+    <div style="margin-top:52px; overflow-x:auto;">
+      <div class="eyebrow">Architecture Comparison</div>
+      <h2 style="font-size:1.6rem; font-weight:900; letter-spacing:-0.03em; margin-bottom:10px;">Headless Chrome Scrapers vs. JiStudio 256 MB Direct HTTP</h2>
+      <table class="bench-table">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Traditional Browser + Proxy Actor</th>
+            <th>JiStudio 256 MB Zero-Proxy Engine</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Container RAM</strong></td>
+            <td class="mono">2,048 – 4,096 MB (Chromium)</td>
+            <td class="mono" style="color:var(--accent); font-weight:700;">45 – 85 MB peak (256 MB cap)</td>
+          </tr>
+          <tr>
+            <td><strong>Cold Start + 20 Items</strong></td>
+            <td class="mono">25 – 60 seconds</td>
+            <td class="mono" style="color:var(--accent); font-weight:700;">2 – 6 seconds</td>
+          </tr>
+          <tr>
+            <td><strong>Mandatory Residential Proxy</strong></td>
+            <td>Usually required ($8–$15/GB extra)</td>
+            <td style="color:#15803d; font-weight:700;">None required by default ($0 proxy)</td>
+          </tr>
+          <tr>
+            <td><strong>Start Fee</strong></td>
+            <td>Fixed actor start or monthly rental</td>
+            <td style="color:#15803d; font-weight:700;">$0 start fee · Pay-Per-Event or Flat-Rate</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="../">
+            <img class="logo-img" src="../assets/logo.png" alt="JiStudio" width="34" height="34" />
+            <span>JiStudio<span class="sub">Data &amp; API Engineering</span></span>
+          </a>
+          <p>Independent public-data infrastructure studio building 256 MB zero-proxy cloud scrapers, custom high-volume APIs, and MCP servers.</p>
+          <span class="status-badge">25/25 Actors Operational</span>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="../catalog/">All 25 Live APIs</a></li>
+            <li><a href="../vinted-scraper/">Vinted Scraper Docs</a></li>
+            <li><a href="../tokopedia-scraper/">Tokopedia Scraper Docs</a></li>
+            <li><a href="../pricing/">Pricing &amp; Calculator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="https://github.com/jistudiodev" target="_blank" rel="noopener">GitHub (16 Repos)</a></li>
+            <li><a href="https://pypi.org/project/jistudio-apify-suite/" target="_blank" rel="noopener">PyPI Python SDKs</a></li>
+            <li><a href="https://huggingface.co/jistudiodev" target="_blank" rel="noopener">Hugging Face Datasets</a></li>
+            <li><a href="../llms.txt">llms.txt AI Spec</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="./">Engineering Case Studies</a></li>
+            <li><a href="../legal/">Compliance &amp; PII Policy</a></li>
+            <li><a href="../#custom">Custom API Brief</a></li>
+            <li><a href="mailto:johnowenst1@gmail.com">johnowenst1@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 JiStudio — Independent Public-Data Engineering Studio</span>
+        <span>Public-data scope only · Automated PII minimization · NDA-friendly</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

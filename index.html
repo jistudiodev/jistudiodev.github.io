@@ -982,20 +982,42 @@
       display: inline-block;
     }
 
-    /* Footer */
-    footer {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 32px 40px 56px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: 0.84rem;
-      color: var(--muted);
+    /* B2B Use Cases & FAQ */
+    .uc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 52px; }
+    .uc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+    .uc-card strong { display: block; font-size: 0.96rem; margin-bottom: 6px; color: var(--ink); }
+    .uc-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.55; }
+    .faq-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .faq-item { border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; background: #fff; }
+    .faq-item summary { font-weight: 700; font-size: 0.92rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-item summary::after { content: "+"; font-family: "JetBrains Mono", monospace; font-size: 1.1rem; color: var(--accent); }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { margin-top: 10px; font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+
+    /* 4-Column Enterprise Company Footer */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #15803d;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 4px 11px;
+      border-radius: 999px;
     }
-    footer a:hover { color: var(--ink); text-decoration: underline; }
+    .status-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+    .site-footer { border-top: 1px solid var(--line); background: #fafbfc; margin-top: 24px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 56px 40px 36px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+    .footer-brand p { font-size: 0.86rem; color: var(--muted); margin: 12px 0 16px; max-width: 320px; line-height: 1.6; }
+    .footer-col h4 { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); margin-bottom: 14px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-col a { font-size: 0.86rem; color: var(--muted); }
+    .footer-col a:hover { color: var(--ink); text-decoration: underline; }
+    .footer-bottom { padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--muted); }
 
     @media (max-width: 980px) {
       .topbar { padding: 20px; }
@@ -1012,7 +1034,8 @@
       .left-accent-badge { display: none; }
       .metrics-bar { grid-template-columns: repeat(2, 1fr); padding: 22px 20px; }
       .section { padding: 52px 20px; }
-      .grid-3, .eco-grid, .enterprise-band, .qs-box { grid-template-columns: 1fr; }
+      .grid-3, .eco-grid, .enterprise-band, .qs-box, .uc-grid, .faq-list, .footer-grid { grid-template-columns: 1fr; }
+      .footer-inner { padding: 40px 20px 28px; }
       .quickstart-strip { padding: 0 20px 36px; }
       .qs-cmd { justify-content: space-between; }
       .search-box { flex: 1 1 100%; }
@@ -1030,11 +1053,11 @@
         <span>JiStudio<span class="sub">Data &amp; API Engineering</span></span>
       </a>
       <nav class="nav" aria-label="Main navigation">
-        <a href="#top">Home</a>
-        <a href="#apis">Live APIs</a>
-        <a href="#quickstart">Quickstart</a>
-        <a href="#custom">Custom &amp; Volume</a>
-        <a href="#ecosystem">Ecosystem</a>
+        <a href="#top" style="color:var(--ink); font-weight:700;">Home</a>
+        <a href="catalog/">API Catalog</a>
+        <a href="pricing/">Pricing</a>
+        <a href="case-studies/">Case Studies</a>
+        <a href="legal/">Compliance</a>
       </nav>
       <a class="nav-circle" href="https://apify.com/jistudio" target="_blank" rel="noopener" title="Open Apify Store">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
@@ -1293,6 +1316,10 @@
     <div class="empty-state" id="emptyState">
       No public actor matches that keyword yet — <a href="#custom" id="emptyCustomLink">request a custom private scraper in 3–7 days →</a>
     </div>
+
+    <div style="text-align:center; margin-top:28px;">
+      <a class="btn-ghost" href="catalog/">Browse All 25 Live APIs with Sample JSON →</a>
+    </div>
   </section>
 
   <!-- 3-Step Developer Quickstart Strip -->
@@ -1465,17 +1492,100 @@
     </div>
   </section>
 
-  <footer>
-    <span>© 2026 JiStudio — Independent Public-Data Engineering Studio · <a href="mailto:johnowenst1@gmail.com">johnowenst1@gmail.com</a></span>
-    <span>
-      <a href="https://apify.com/jistudio" target="_blank" rel="noopener">Apify Store</a> ·
-      <a href="https://github.com/jistudiodev" target="_blank" rel="noopener">GitHub</a> ·
-      <a href="https://dev.to/jistudiodev" target="_blank" rel="noopener">Dev.to</a> ·
-      <a href="https://huggingface.co/jistudiodev" target="_blank" rel="noopener">Hugging Face</a> ·
-      <a href="https://www.kaggle.com/jistudio" target="_blank" rel="noopener">Kaggle</a> ·
-      <a href="sitemap.xml">Sitemap</a> ·
-      <a href="llms.txt">llms.txt</a>
-    </span>
+  <!-- B2B Use Cases & Frequently Asked Questions -->
+  <section class="section" style="padding-top: 12px;">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Built For Production Teams</div>
+        <h2 class="section-title">Who Uses JiStudio Infrastructure</h2>
+      </div>
+      <a class="btn-ghost" href="case-studies/">Read Engineering Benchmarks →</a>
+    </div>
+    <div class="uc-grid">
+      <div class="uc-card">
+        <strong>E-Commerce &amp; Repricing</strong>
+        <p>Track competitor SKUs, exact sold velocity, discounts &amp; stock across Vinted, Shopee, Tokopedia, Shopify &amp; TikTok Shop.</p>
+      </div>
+      <div class="uc-card">
+        <strong>AI Agents &amp; RAG Pipelines</strong>
+        <p>Feed clean structured JSON, YouTube heatmap transcripts &amp; MCP tool calls directly into Claude, Cursor &amp; n8n.</p>
+      </div>
+      <div class="uc-card">
+        <strong>Sourcing &amp; Arbitrage</strong>
+        <p>Match 1688 factory MOQs via reverse image search and monitor Goofish/Vinted resale demand in real time.</p>
+      </div>
+      <div class="uc-card">
+        <strong>VC, GovTech &amp; Biotech</strong>
+        <p>Automate SEC Form D, YC startups, SAM.gov / EU tenders, ClinicalTrials.gov &amp; off-market real estate pipelines.</p>
+      </div>
+    </div>
+
+    <div class="eyebrow">Common Questions</div>
+    <h3 style="font-size:1.45rem; font-weight:900; letter-spacing:-0.03em; margin-bottom:18px;">Frequently Asked Questions</h3>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Why do JiStudio actors run in 256 MB RAM with no proxies?</summary>
+        <p>Instead of booting 2–4 GB headless Chromium browsers, our engines parse structured public HTTP/GraphQL responses directly. That cuts container RAM to ~50–80 MB, lowers latency to 2–6s, and eliminates mandatory residential proxy fees.</p>
+      </details>
+      <details class="faq-item" open>
+        <summary>When should I switch from Pay-Per-Event to a Flat-Rate plan?</summary>
+        <p>Under ~500K items/month, Pay-Per-Event on Apify ($0 start fee) is usually cheapest. Above 500K–50M+ items/month, a dedicated flat-rate endpoint (from $199/mo) cuts unit cost by 40–70%. Try our <a href="pricing/" style="color:var(--accent); font-weight:700; text-decoration:underline;">Pricing Calculator</a>.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How fast can you build a custom scraper for a regional site?</summary>
+        <p>Most bespoke public-data connectors ship in 3–7 business days (from $299 one-time), complete with Cloud QA verification, your exact JSON schema, and optional self-hosted deployment inside your own AWS or Cloudflare account.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Are your APIs GDPR/CCPA safe and NDA-friendly?</summary>
+        <p>Yes. All actors operate strictly on publicly accessible endpoints with automated PII minimization (e.g. masked reviewer names and email/phone scrubbing). Mutual NDA and zero third-party data retention are standard — see our <a href="legal/" style="color:var(--accent); font-weight:700; text-decoration:underline;">Compliance Policy</a>.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="#top">
+            <img class="logo-img" src="assets/logo.png" alt="JiStudio" width="34" height="34" />
+            <span>JiStudio<span class="sub">Data &amp; API Engineering</span></span>
+          </a>
+          <p>Independent public-data infrastructure studio building 256 MB zero-proxy cloud scrapers, custom high-volume APIs, and MCP servers.</p>
+          <span class="status-badge">25/25 Actors Operational</span>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="catalog/">All 25 Live APIs</a></li>
+            <li><a href="vinted-scraper/">Vinted Scraper Docs</a></li>
+            <li><a href="tokopedia-scraper/">Tokopedia Scraper Docs</a></li>
+            <li><a href="pricing/">Pricing &amp; Calculator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="https://github.com/jistudiodev" target="_blank" rel="noopener">GitHub (16 Repos)</a></li>
+            <li><a href="https://pypi.org/project/jistudio-apify-suite/" target="_blank" rel="noopener">PyPI Python SDKs</a></li>
+            <li><a href="https://huggingface.co/jistudiodev" target="_blank" rel="noopener">Hugging Face Datasets</a></li>
+            <li><a href="llms.txt">llms.txt AI Spec</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="case-studies/">Engineering Case Studies</a></li>
+            <li><a href="legal/">Compliance &amp; PII Policy</a></li>
+            <li><a href="#custom">Custom API Brief</a></li>
+            <li><a href="mailto:johnowenst1@gmail.com">johnowenst1@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 JiStudio — Independent Public-Data Engineering Studio</span>
+        <span>Public-data scope only · Automated PII minimization · NDA-friendly</span>
+      </div>
+    </div>
   </footer>
 
   <!-- Quick Code Modal (1-Click Copy for Every API) -->

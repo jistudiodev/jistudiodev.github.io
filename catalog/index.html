@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>API Catalog (25+ Live Actors) — JiStudio</title>
+  <meta name="description" content="Browse all 25+ zero-proxy, 256 MB RAM public data APIs by JiStudio across E-Commerce, Resale, Social, China Sourcing, Travel, B2B Intent, Government Tenders & Biotech." />
+  <link rel="canonical" href="https://jistudiodev.github.io/catalog/" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <style>
+    .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 24px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .f-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 0.83rem; font-weight: 600; cursor: pointer; }
+    .f-btn.active, .f-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .search-box { position: relative; min-width: 260px; flex: 0 1 320px; }
+    .search-box input { width: 100%; padding: 9px 14px 9px 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-family: inherit; font-size: 0.85rem; outline: none; }
+    .search-box input:focus { border-color: var(--accent); background: #fff; }
+    .search-box svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #94a3b8; pointer-events: none; }
+    .code-btn { margin-left: auto; background: var(--accent-soft); color: var(--accent); border: 1px solid #c7d2fe; border-radius: 999px; padding: 4px 11px; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .code-btn:hover { background: var(--accent); color: #fff; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(10,10,16,0.62); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .code-modal { width: 100%; max-width: 680px; background: #0f111a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.14); border-radius: 22px; padding: 26px; box-shadow: 0 30px 70px rgba(0,0,0,0.45); }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .modal-head h3 { font-size: 1.12rem; font-weight: 800; color: #fff; }
+    .modal-head p { font-size: 0.8rem; color: #94a3b8; font-family: "JetBrains Mono", monospace; }
+    .modal-close { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab { padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #94a3b8; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .tab.active, .tab:hover { background: #fff; color: #0a0a0d; border-color: #fff; }
+    .pre { background: #08090e; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 15px; font-family: "JetBrains Mono", monospace; font-size: 0.78rem; line-height: 1.58; color: #e2e8f0; overflow-x: auto; max-height: 300px; white-space: pre; margin-bottom: 14px; }
+    .m-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <a class="logo" href="../">
+        <img class="logo-img" src="../assets/logo.png" alt="JiStudio" width="38" height="38" />
+        <span>JiStudio<span class="sub">Data &amp; API Engineering</span></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="./" class="active">API Catalog</a>
+        <a href="../pricing/">Pricing</a>
+        <a href="../case-studies/">Case Studies</a>
+        <a href="../legal/">Compliance</a>
+      </nav>
+      <a class="nav-cta" href="../#custom">Custom API ↗</a>
+    </header>
+  </div>
+
+  <section class="page-hero">
+    <div class="eyebrow">Production Fleet · 25 Public Actors</div>
+    <h1 class="page-title">Complete Zero-Proxy API Catalog</h1>
+    <p class="page-lead">
+      Every actor below is live on Apify Cloud, verified at <strong>256 MB RAM</strong> with <strong>$0 start fee</strong>, and requires zero headless browsers or mandatory proxies. Click <code>&lt;/&gt; Code &amp; JSON</code> on any card to inspect live code &amp; schema output.
+    </p>
+  </section>
+
+  <main class="wrap">
+    <div class="controls">
+      <div class="filter-row" id="catTabs">
+        <button class="f-btn active" data-cat="all">All (25)</button>
+        <button class="f-btn" data-cat="ecommerce">E-Commerce &amp; Resale</button>
+        <button class="f-btn" data-cat="social">Social &amp; Video</button>
+        <button class="f-btn" data-cat="sourcing">China Sourcing</button>
+        <button class="f-btn" data-cat="travel">Travel &amp; Real Estate</button>
+        <button class="f-btn" data-cat="b2b">B2B, Gov &amp; Biotech</button>
+      </div>
+      <div class="search-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="qInput" type="search" placeholder="Search 25 APIs (Vinted, FDA, Airbnb, SEC...)" />
+      </div>
+    </div>
+
+    <div class="grid-3" id="catalogGrid"></div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBg" role="dialog" aria-modal="true">
+    <div class="code-modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="mTitle">API</h3>
+          <p id="mSlug">jistudio/actor</p>
+        </div>
+        <button type="button" class="modal-close" id="mClose">×</button>
+      </div>
+      <div class="tabs" id="mTabs">
+        <button type="button" class="tab active" data-tab="curl">cURL</button>
+        <button type="button" class="tab" data-tab="python">Python</button>
+        <button type="button" class="tab" data-tab="json">Sample Output JSON</button>
+      </div>
+      <pre class="pre" id="mCode"></pre>
+      <div class="m-foot">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-pill" id="mCopy" style="background:#fff; color:#0a0a0d; padding:10px 18px;">Copy</button>
+          <a class="btn-ghost" id="mApify" href="https://apify.com/jistudio" target="_blank" rel="noopener" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.2); padding:10px 16px;">Open on Apify ↗</a>
+        </div>
+        <a class="btn-ghost" href="../pricing/" style="background:transparent; color:#c4b5fd; border-color:rgba(167,139,250,0.4); padding:10px 16px;">High-Volume Pricing →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="../">
+            <img class="logo-img" src="../assets/logo.png" alt="JiStudio" width="34" height="34" />
+            <span>JiStudio<span class="sub">Data &amp; API Engineering</span></span>
+          </a>
+          <p>Independent public-data infrastructure studio building 256 MB zero-proxy cloud scrapers, custom high-volume APIs, and MCP servers.</p>
+          <span class="status-badge">25/25 Actors Operational</span>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="./">All 25 Live APIs</a></li>
+            <li><a href="../vinted-scraper/">Vinted Scraper Docs</a></li>
+            <li><a href="../tokopedia-scraper/">Tokopedia Scraper Docs</a></li>
+            <li><a href="../pricing/">Pricing &amp; Calculator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="https://github.com/jistudiodev" target="_blank" rel="noopener">GitHub (16 Repos)</a></li>
+            <li><a href="https://pypi.org/project/jistudio-apify-suite/" target="_blank" rel="noopener">PyPI Python SDKs</a></li>
+            <li><a href="https://huggingface.co/jistudiodev" target="_blank" rel="noopener">Hugging Face Datasets</a></li>
+            <li><a href="../llms.txt">llms.txt AI Spec</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="../case-studies/">Engineering Case Studies</a></li>
+            <li><a href="../legal/">Compliance &amp; PII Policy</a></li>
+            <li><a href="../#custom">Custom API Brief</a></li>
+            <li><a href="mailto:johnowenst1@gmail.com">johnowenst1@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 JiStudio — Independent Public-Data Engineering Studio</span>
+        <span>Public-data scope only · Automated PII minimization · NDA-friendly</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CATALOG = [
+      { cat: "ecommerce", badge: "New · 18+ Countries", cls: "vinted", price: "$2.00→$1.30/1K", name: "Vinted Marketplace Scraper", slug: "jistudio/vinted-scraper", desc: "EU, UK, US & AU catalog search, exact serviceFee + totalPrice, HD photos, brand directories & seller wardrobes in 2–4s.", input: { mode: "search", country: "uk", query: "nike dunk", maxItems: 20 }, sample: { id: 5918204112, title: "Nike Dunk Low Panda UK 9", price: 65.0, serviceFee: 3.95, totalPrice: 68.95, currency: "GBP", brand: "Nike", country: "uk" } },
+      { cat: "ecommerce", badge: "New · Indonesia", cls: "toko", price: "$1.50→$0.975/1K", name: "Tokopedia Indonesia Scraper", slug: "jistudio/tokopedia-scraper", desc: "HTTP/2 GraphQL + Apollo PDP: IDR prices, parsed 'rb+' sold counts, 64-bit Official Store IDs, SKU variants & masked reviews.", input: { mode: "search", keyword: "skintific", maxItems: 20 }, sample: { productId: "1731892305", name: "SKINTIFIC 5X Ceramide Barrier", priceIdr: 139000, soldCount: 10000, officialStore: true, rating: 4.9, reviewer: "M***a" } },
+      { cat: "ecommerce", badge: "8 SEA & LATAM", cls: "hot", price: "$0.95→$0.65/1K", name: "Shopee Global Scraper", slug: "jistudio/shopee-scraper", desc: "Unrounded historical_sold, true discount math, 2–10 HD photos, shop profiles & live-commerce bags across 8 markets.", input: { country: "sg", action: "daily_discover", maxItems: 20 }, sample: { itemid: 22886778333, name: "Wireless ANC Earbuds", price: 30.3, discount_pct: 22, historical_sold: 4812, image_count: 9, country: "sg" } },
+      { cat: "ecommerce", badge: "PDP Deep", cls: "", price: "$2.00→$1.40/1K", name: "Shopee Product Detail Scraper", slug: "jistudio/shopee-product-scraper", desc: "Dedicated deep SKU & seller-profile extractor synced with v2.0.32 multi-image and shop username routing.", input: { country: "vn", action: "hot_picks_bestsellers", maxItems: 20 }, sample: { itemid: 41412722725, shop: "guardian_officialstore", price: 302640, original_price: 388000, discount_pct: 22, currency: "VND" } },
+      { cat: "ecommerce", badge: "Global DTC", cls: "", price: "$0.75/1K SKUs", name: "Shopify Store Spy & Apps Detector", slug: "jistudio/shopify-store-products-spy", desc: "Full Shopify product catalogs, variant matrices, bestseller order, theme info & 50+ installed marketing/ops apps.", input: { storeUrl: "https://allbirds.com", maxItems: 50 }, sample: { store: "allbirds.com", title: "Wool Runner", variants: 14, price: 98.0, installedApps: ["Klaviyo", "Yotpo", "Gorgias"] } },
+      { cat: "ecommerce", badge: "6 SEA Markets", cls: "", price: "$1.50→$1.00/1K", name: "Lazada SEA Scraper", slug: "jistudio/lazada-scraper", desc: "Lazada SG, MY, VN, TH, ID & PH product search, LazMall filters, price ranges & structured ratings.", input: { country: "sg", keyword: "mechanical keyboard", maxItems: 20 }, sample: { itemId: "281940112", name: "Keychron K2 Pro", price: 139.0, lazMall: true, rating: 4.9, country: "sg" } },
+      { cat: "ecommerce", badge: "Global", cls: "", price: "$1.80→$1.25/1K", name: "AliExpress Global Scraper", slug: "jistudio/aliexpress-scraper", desc: "Global AliExpress Choice & standard catalog extraction, shipping estimates, order counts & multi-currency pricing.", input: { keyword: "usb c hub", maxItems: 20 }, sample: { productId: "1005006123", title: "8-in-1 USB-C Hub 100W PD", priceUsd: 14.9, orders: 5200, rating: 4.8 } },
+
+      { cat: "social", badge: "22+ Countries", cls: "hot", price: "$1.80→$1.20/1K", name: "TikTok & TikTok Shop Scraper", slug: "jistudio/tiktok-shop-scraper", desc: "US, UK, ID, VN & SEA video cart product anchors, resolved shop_name, creator hero products & clean HD metadata.", input: { mode: "search", country: "US", keyword: "skincare", maxItems: 20 }, sample: { video_id: "7597662476099915063", product_id: "1729953066403139590", shop_name: "Utopia Bedding", cart_products_count: 5, region: "US" } },
+      { cat: "social", badge: "Whisper / Captions", cls: "", price: "$1.20→$0.80/1K", name: "TikTok Transcript Scraper", slug: "jistudio/tiktok-transcript-scraper", desc: "Extract clean spoken transcripts, captions, and timed segments from TikTok videos for AI & content analysis.", input: { urls: ["https://www.tiktok.com/@tiktok/video/7106594312292453675"] }, sample: { video_id: "7106594312292453675", language: "en", duration_sec: 34, transcript: "Welcome to..." } },
+      { cat: "social", badge: "Viral Signals", cls: "", price: "$1.00→$0.70/1K", name: "TikTok Trends Scraper", slug: "jistudio/tiktok-trends-scraper", desc: "Trending hashtags, rising sounds, viral keywords & regional creative momentum snapshots.", input: { country: "US", maxItems: 20 }, sample: { hashtag: "#skincareroutine", rank: 4, publish_cnt: 842000, trend_direction: "rising" } },
+      { cat: "social", badge: "Cloud-IP Safe · RAG", cls: "", price: "$0.35/1K", name: "YouTube Transcript & Heatmap MCP", slug: "jistudio/youtube-transcript-scraper", desc: "Multi-language transcripts, .SRT captions, chapters & Top-5 Most-Replayed audience retention peaks.", input: { videoUrls: ["https://www.youtube.com/watch?v=dQw4w9WgXcQ"], includeHeatmap: true }, sample: { videoId: "dQw4w9WgXcQ", language: "en", topPeaks: [{ startSec: 43, intensity: 1.0 }], wordCount: 412 } },
+      { cat: "social", badge: "Zero-Cookie", cls: "", price: "$0.35→$0.22/1K", name: "Twitter (X) & Crypto Intel Scraper", slug: "jistudio/twitter-scraper", desc: "Zero-cookie keyword search, 467-location live trends, profiles & Solana/Base token social velocity.", input: { query: "AI agents", maxItems: 20 }, sample: { id: "1865120931", author: "dev_account", likes: 412, reposts: 89, text: "Building MCP tools..." } },
+
+      { cat: "sourcing", badge: "China B2B Factory", cls: "hot", price: "$0.95→$0.65/1K", name: "1688 Wholesale & Image Sourcing", slug: "jistudio/1688-wholesale-scraper", desc: "Bilingual EN/CN factory MOQ, quantity price breaks, SKU matrices & zero-proxy reverse-image factory search.", input: { keyword: "wireless charger", maxItems: 20 }, sample: { offerId: "748291032", moq: 2, priceTiers: [{ qty: "2-49", cny: 18.5 }, { qty: "50+", cny: 14.2 }], verifiedFactory: true } },
+      { cat: "sourcing", badge: "China C2C Resale", cls: "", price: "$2.00→$1.40/1K", name: "Goofish (Xianyu 闲鱼) Scraper", slug: "jistudio/goofish-xianyu-scraper", desc: "Fresh 2025/2026 resale pools with wantCount buyer demand, seller credit tiers & RGV587-immune detail engine.", input: { mode: "search_keywords", keyword: "sony a7", maxItems: 20 }, sample: { itemId: "868544846048", priceCny: 9000, wantCount: 385, sellerCreditLevel: "极好", sellerGoodRate: "100%" } },
+
+      { cat: "travel", badge: "48 Fields · Zero-Browser", cls: "hot", price: "$1.50→$0.975/1K", name: "Airbnb Listings & Prices Scraper", slug: "jistudio/airbnb-listings-prices-scraper", desc: "Nightly rates, cleaning fees, superhost badges, coordinates & 48 room attributes without Puppeteer.", input: { location: "Tokyo, Japan", adults: 2, maxItems: 20 }, sample: { roomId: "91827364", name: "Shibuya Minimal Loft", nightlyPrice: 142, currency: "USD", rating: 4.94, superhost: true } },
+      { cat: "travel", badge: "Multi-Airline", cls: "", price: "$1.20→$0.80/1K", name: "Skyscanner Live Flights Scraper", slug: "jistudio/skyscanner-flights-scraper", desc: "Live airline fare search, monthly lowest-price calendars, direct/1-stop filtering & carrier metadata.", input: { origin: "SGN", destination: "NRT", departDate: "2026-12-20" }, sample: { route: "SGN-NRT", carrier: "ANA", stops: 0, priceUsd: 412, durationMin: 345 } },
+      { cat: "travel", badge: "US MLS + Comps", cls: "", price: "$5.00→$3.25/1K", name: "Redfin Real Estate Deals & Comps", slug: "jistudio/redfin-real-estate-deals", desc: "Redfin MLS listings enriched with 4-tier ZIP+Type comps, deal scores & 30-year mortgage math.", input: { location: "Austin, TX", maxItems: 20 }, sample: { address: "1204 Oak St, Austin TX", listPrice: 485000, estCompValue: 530000, dealScore: 84, beds: 3 } },
+      { cat: "travel", badge: "Off-Market GIS", cls: "", price: "$5.00→$3.25/1K", name: "US Off-Market Permits & Tax Liens", slug: "jistudio/us-offmarket-permits-tax-liens", desc: "Multi-city ArcGIS/Carto public building permits, vacant properties & tax-lien intelligence.", input: { city: "chicago", maxItems: 25 }, sample: { permitId: "100984122", city: "Chicago", type: "RENOVATION", estCostUsd: 120000, status: "ACTIVE" } },
+
+      { cat: "b2b", badge: "Lowest Cost · ASO", cls: "hot", price: "$0.12→$0.078/1K", name: "App Store & Google Play Reviews / ASO", slug: "jistudio/appstore-google-play-reviews-aso", desc: "iOS + Android user reviews, version strings, star breakdown & ASO keyword rankings at $0.12/1K.", input: { platform: "both", query: "notion", country: "us", maxItems: 50 }, sample: { store: "ios", app: "Notion", rating: 5, version: "2.48.1", review: "Best workspace for docs" } },
+      { cat: "b2b", badge: "AU & NZ Jobs", cls: "", price: "$1.50→$0.975/1K", name: "SEEK Australia & NZ Jobs Scraper", slug: "jistudio/seek-au-nz-jobs-scraper", desc: "50 enriched job fields including salary bands, work arrangement, employer metadata & hiring signals.", input: { keyword: "data engineer", location: "Sydney", maxItems: 25 }, sample: { jobId: "79182311", title: "Senior Data Engineer", salary: "$150k - $175k", location: "Sydney NSW", workType: "Hybrid" } },
+      { cat: "b2b", badge: "High-Ticket B2B", cls: "", price: "$25→$16.25/1K", name: "B2B Buying Intent & Tech Stack", slug: "jistudio/b2b-buying-intent-scraper", desc: "Multi-ATS hiring velocity (Greenhouse/Lever/Ashby) + live DNS/SaaS/llms.txt tech-stack enrichment.", input: { domains: ["stripe.com", "linear.app"] }, sample: { domain: "linear.app", openRoles: 18, ats: "Ashby", hasLlmsTxt: true, intentScore: 91 } },
+      { cat: "b2b", badge: "VC & Startups", cls: "", price: "$3.00–$5.00/1K", name: "SEC Form D & YC 6,400+ Startups", slug: "jistudio/sec-form-d-yc-startup-funding", desc: "Official SEC EDGAR Form D funding filings paired with 6,400+ Y Combinator companies & founder signals.", input: { mode: "yc_directory", batch: "W25", maxItems: 25 }, sample: { company: "Example AI", batch: "W25", secFormDUsd: 2500000, teamSize: 6, hiring: true } },
+      { cat: "b2b", badge: "US Federal + SEC", cls: "", price: "$6.00→$3.90/1K", name: "US Gov Contracts & SEC Intel", slug: "jistudio/us-gov-contracts-sec-intel", desc: "SAM.gov opportunities, USASpending awards, SEC EDGAR filings & OpenFDA public data unified.", input: { keyword: "cybersecurity", maxItems: 20 }, sample: { noticeId: "W912HQ26R0012", agency: "DoD", naics: "541512", responseDeadline: "2026-12-30" } },
+      { cat: "b2b", badge: "Global Procurement", cls: "", price: "$3.50→$2.275/1K", name: "Global Government Tenders Intel", slug: "jistudio/global-government-tenders-intel", desc: "Normalized international public procurement notices across SAM.gov, EU TED & 7 sovereign portals.", input: { keyword: "cloud infrastructure", maxItems: 25 }, sample: { portal: "EU_TED", cpv: "72000000", country: "DE", estValueEur: 850000, deadline: "2027-01-15" } },
+      { cat: "b2b", badge: "Pharma & FDA", cls: "", price: "$5.00→$3.25/1K", name: "Biotech Clinical Trials & OpenFDA", slug: "jistudio/biotech-clinical-trials-fda-intel", desc: "ClinicalTrials.gov Phase I–IV trials, sponsor pipelines, enrollment targets & OpenFDA drug signals.", input: { condition: "oncology", phase: "PHASE3", maxItems: 25 }, sample: { nctId: "NCT06123456", phase: "PHASE3", status: "RECRUITING", enrollment: 420, sponsor: "BioPharma Inc." } }
+    ];
+
+    const grid = document.getElementById("catalogGrid");
+    let activeCat = "all";
+    let currentItem = CATALOG[0];
+    let activeTab = "curl";
+
+    function renderCards() {
+      const q = (document.getElementById("qInput").value || "").trim().toLowerCase();
+      const filtered = CATALOG.filter(it =>
+        (activeCat === "all" || it.cat === activeCat) &&
+        (!q || (it.name + " " + it.desc + " " + it.slug + " " + it.badge).toLowerCase().includes(q))
+      );
+      grid.innerHTML = filtered.map((it, idx) => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag ${it.cls}">${it.badge}</span>
+              <span class="price-pill">${it.price}</span>
+            </div>
+            <h3>${it.name}</h3>
+            <p>${it.desc}</p>
+          </div>
+          <div class="card-links">
+            <a href="https://apify.com/${it.slug}" target="_blank" rel="noopener">Run on Apify ↗</a>
+            <button type="button" class="code-btn" data-slug="${it.slug}">&lt;/&gt; Code &amp; JSON</button>
+          </div>
+        </article>
+      `).join("") || `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--muted);">No matching public actor — <a href="../#custom" style="color:var(--accent); font-weight:700; text-decoration:underline;">request a custom scraper in 3–7 days →</a></div>`;
+
+      grid.querySelectorAll(".code-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentItem = CATALOG.find(x => x.slug === btn.dataset.slug) || CATALOG[0];
+          renderModal();
+          document.getElementById("modalBg").classList.add("open");
+        });
+      });
+    }
+
+    function renderModal() {
+      const it = currentItem;
+      const apiSlug = it.slug.replace("/", "~");
+      document.getElementById("mTitle").textContent = it.name;
+      document.getElementById("mSlug").textContent = `${it.slug} · 256 MB Zero-Proxy · ${it.price}`;
+      document.getElementById("mApify").href = `https://apify.com/${it.slug}`;
+      let txt = "";
+      if (activeTab === "curl") {
+        txt = `curl -X POST "https://api.apify.com/v2/acts/${apiSlug}/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(it.input)}'`;
+      } else if (activeTab === "python") {
+        txt = `from apify_client import ApifyClient\n\nclient = ApifyClient("YOUR_APIFY_TOKEN")\nrun = client.actor("${it.slug}").call(run_input=${JSON.stringify(it.input, null, 2)})\nitems = list(client.dataset(run["defaultDatasetId"]).iterate_items())\nprint(items[:2])`;
+      } else {
+        txt = JSON.stringify(it.sample, null, 2);
+      }
+      document.getElementById("mCode").textContent = txt;
+    }
+
+    document.querySelectorAll("#catTabs .f-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#catTabs .f-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      activeCat = b.dataset.cat;
+      renderCards();
+    }));
+    document.getElementById("qInput").addEventListener("input", renderCards);
+    document.querySelectorAll("#mTabs .tab").forEach(t => t.addEventListener("click", () => {
+      document.querySelectorAll("#mTabs .tab").forEach(x => x.classList.remove("active"));
+      t.classList.add("active");
+      activeTab = t.dataset.tab;
+      renderModal();
+    }));
+    const closeM = () => document.getElementById("modalBg").classList.remove("open");
+    document.getElementById("mClose").addEventListener("click", closeM);
+    document.getElementById("modalBg").addEventListener("click", e => { if (e.target.id === "modalBg") closeM(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeM(); });
+    document.getElementById("mCopy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById("mCode").textContent);
+        const btn = document.getElementById("mCopy");
+        btn.textContent = "Copied!";
+        setTimeout(() => btn.textContent = "Copy", 1500);
+      } catch {}
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>

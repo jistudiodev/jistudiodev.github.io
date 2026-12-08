@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jistudiodev.github.io/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://jistudiodev.github.io/catalog/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://jistudiodev.github.io/pricing/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://jistudiodev.github.io/case-studies/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://jistudiodev.github.io/legal/</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://jistudiodev.github.io/vinted-scraper/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://jistudiodev.github.io/tokopedia-scraper/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://jistudiodev.github.io/shopee-api/</loc><changefreq>weekly</changefreq></url>

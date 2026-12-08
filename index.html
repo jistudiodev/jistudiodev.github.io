@@ -547,26 +547,85 @@
       margin-bottom: 26px;
     }
     .ent-list {
-      display: grid;
-      gap: 14px;
-      margin-bottom: 26px;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
     .ent-item {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 15px 18px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .ent-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 5px;
     }
     .ent-item strong {
-      display: block;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       color: #fff;
-      margin-bottom: 3px;
+      font-weight: 700;
     }
-    .ent-item span {
-      font-size: 0.85rem;
+    .ent-price {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ent-item span.desc {
+      display: block;
+      font-size: 0.86rem;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+    .budget-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .b-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0d0e14;
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .b-chip.active, .b-chip:hover {
+      background: #ffffff;
+      color: #0a0a0d;
+      border-color: #ffffff;
+    }
+    .sub-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 0.8rem;
       color: #94a3b8;
     }
+    .sub-actions button {
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+    .sub-actions button:hover { color: #fff; text-decoration: underline; }
 
     /* Interactive Brief Builder Card */
     .brief-card {
@@ -997,92 +1056,89 @@
     <div class="enterprise-band">
       <div>
         <div class="eyebrow">Custom Engineering &amp; High Volume</div>
-        <h2>Need a private API or millions of records per month?</h2>
+        <h2>Need a custom API or high volume?</h2>
         <p class="lead">
-          Pay-Per-Event on Apify is ideal for instant testing and daily jobs. When your team scales past
-          <strong>500K–50M+ requests/month</strong> or needs a custom connector for a regional platform,
-          work directly with JiStudio on dedicated infrastructure.
+          Scaling past <strong>500K–50M+ records/month</strong> or need a private connector built to your exact JSON schema? Work directly with JiStudio on dedicated infrastructure.
         </p>
 
         <div class="ent-list">
           <div class="ent-item">
-            <strong>1. High-Volume Flat-Rate &amp; Dedicated Endpoints <span style="color:#a78bfa; font-weight:700;">· From $199/mo</span></strong>
-            <span>Predictable monthly pricing (40–70% lower unit cost at scale), dedicated Cloudflare Workers or private Apify Actors, custom concurrency &amp; webhook streaming.</span>
+            <div class="ent-head">
+              <strong>High-Volume Flat-Rate Endpoints</strong>
+              <span class="ent-price">From $199/mo</span>
+            </div>
+            <span class="desc">40–70% lower unit cost at scale, dedicated Cloudflare Workers or private Apify Actors, custom concurrency &amp; webhooks.</span>
           </div>
           <div class="ent-item">
-            <strong>2. Custom Scraper &amp; Protocol Builds (3–7 Days) <span style="color:#a78bfa; font-weight:700;">· From $299 one-time</span></strong>
-            <span>Need a niche marketplace, custom GraphQL schema, multi-country catalog sync, or brand price-protection feed not listed on the Store? We build and verify to your exact JSON contract.</span>
+            <div class="ent-head">
+              <strong>Custom Private Scraper (3–7 Days)</strong>
+              <span class="ent-price">From $299</span>
+            </div>
+            <span class="desc">Bespoke connector for any regional marketplace, GraphQL catalog, or multi-country price monitor not listed on the Store.</span>
           </div>
           <div class="ent-item">
-            <strong>3. Self-Hosted Source Kit &amp; Private MCP / n8n Pipelines <span style="color:#a78bfa; font-weight:700;">· From $99–$499</span></strong>
-            <span>Deploy inside your own AWS/GCP/Cloudflare account with zero third-party data retention, custom Claude/Cursor MCP tools, or production n8n orchestration.</span>
+            <div class="ent-head">
+              <strong>Self-Hosted Source Kit &amp; MCP / n8n</strong>
+              <span class="ent-price">From $99</span>
+            </div>
+            <span class="desc">Deploy inside your own AWS/Cloudflare account with zero third-party retention, or commission custom Claude/Cursor MCP tools.</span>
           </div>
         </div>
 
-        <p style="font-size:0.86rem; color:#cbd5e1; margin-bottom:10px;">
-          Direct studio contact: <a href="mailto:johnowenst1@gmail.com" style="color:#a78bfa; font-weight:700; text-decoration:underline;">johnowenst1@gmail.com</a>
+        <p style="font-size:0.86rem; color:#cbd5e1; margin-bottom:8px;">
+          Direct contact: <a href="mailto:johnowenst1@gmail.com" style="color:#c4b5fd; font-weight:700; text-decoration:underline;">johnowenst1@gmail.com</a>
         </p>
-        <p style="font-size:0.82rem; color:#64748b;">
-          Strict public-data scope: all custom projects operate strictly on publicly visible endpoints with PII minimization and compliance hygiene.
+        <p style="font-size:0.8rem; color:#64748b;">
+          Public-data scope only · automated PII minimization · NDA-friendly.
         </p>
       </div>
 
-      <!-- Interactive Custom Inquiry Composer (Zero Backend, Works 100% on GitHub Pages) -->
+      <!-- Clean Minimal Brief Builder -->
       <div class="brief-card">
-        <h3>Scope Your Custom API or Volume Plan</h3>
-        <p class="sub">Fill in 30 seconds — pre-fills an email straight to <strong>johnowenst1@gmail.com</strong> or opens a structured GitHub inquiry.</p>
+        <h3>Send a Quick Brief</h3>
+        <p class="sub">Pick your scope &amp; offer — pre-fills a clean email to <strong>johnowenst1@gmail.com</strong>.</p>
 
         <div class="field">
-          <label for="reqType">Engagement Type</label>
+          <label for="reqType">Service</label>
           <select id="reqType">
-            <option value="High-Volume Flat-Rate Plan (500K–50M+ items/mo)">High-Volume Flat-Rate Plan (500K–50M+ items/mo)</option>
-            <option value="Custom Private Scraper / New Marketplace API">Custom Private Scraper / New Marketplace API</option>
-            <option value="Self-Hosted Source Code License (Cloudflare / Docker)">Self-Hosted Source Code License (Cloudflare / Docker)</option>
-            <option value="Custom n8n / Claude MCP Data Pipeline">Custom n8n / Claude MCP Data Pipeline</option>
+            <option value="High-Volume Flat Rate">High-Volume Flat Rate (500K–50M+/mo)</option>
+            <option value="Custom Private Scraper">Custom Private Scraper / New API</option>
+            <option value="Self-Hosted Source Kit">Self-Hosted Source Code License</option>
+            <option value="Private MCP / n8n Pipeline">Private MCP / n8n Automation</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="reqTarget">Target Platform(s) or Actor Name</label>
-          <input id="reqTarget" type="text" placeholder="e.g. Vinted EU + Tokopedia ID, or custom regional site..." />
+          <label for="reqTarget">Target Platform &amp; Monthly Volume</label>
+          <input id="reqTarget" type="text" placeholder="e.g. Vinted EU + Tokopedia — 2M items/mo" />
         </div>
 
         <div class="field">
-          <label for="reqVol">Estimated Monthly Volume &amp; Delivery Format</label>
-          <input id="reqVol" type="text" placeholder="e.g. 2M listings/month via REST API / Webhook / Parquet" />
-        </div>
-
-        <div class="field">
-          <label for="reqBudget">Your Target Budget / Price Offer (USD)</label>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <select id="reqBudget">
-              <option value="$100 – $300 (Starter / Source Kit)">$100 – $300 (Starter / Source Kit)</option>
-              <option value="$300 – $800 (Custom API Build)" selected>$300 – $800 (Custom API Build)</option>
-              <option value="$800 – $2,000 (Dedicated High-Volume)">$800 – $2,000 (Dedicated High-Volume)</option>
-              <option value="$2,000+ / Monthly Retainer">$2,000+ / Monthly Retainer</option>
-              <option value="Custom Offer">Custom Offer →</option>
-            </select>
-            <input id="reqCustomOffer" type="text" placeholder="Or type exact offer (e.g. $450/mo)" />
+          <label>Your Offer / Budget (USD)</label>
+          <div class="budget-chips" id="budgetChips">
+            <button type="button" class="b-chip" data-val="$150">$150</button>
+            <button type="button" class="b-chip active" data-val="$300">$300</button>
+            <button type="button" class="b-chip" data-val="$500">$500</button>
+            <button type="button" class="b-chip" data-val="$1,000+">$1,000+</button>
+            <button type="button" class="b-chip" data-val="Monthly Retainer">Retainer</button>
           </div>
+          <input id="reqCustomOffer" type="text" placeholder="Optional: type your exact offer (e.g. $450/mo)" />
         </div>
 
         <div class="field">
-          <label for="reqNotes">Required Fields, Markets or SLA Notes</label>
-          <textarea id="reqNotes" rows="3" placeholder="e.g. Hourly price + stock updates across UK/FR/DE, Slack alerts, dedicated endpoint..."></textarea>
+          <label for="reqNotes">Key Fields or Notes</label>
+          <textarea id="reqNotes" rows="2" placeholder="Markets, JSON fields, webhook/CSV format, or deadline..."></textarea>
         </div>
 
-        <div class="brief-actions">
-          <button type="button" class="btn-white" id="sendEmailBtn">
-            Email Inquiry ↗
-          </button>
-          <button type="button" class="btn-dark-out" id="openGhIssue">
-            GitHub Issue
-          </button>
-          <button type="button" class="btn-dark-out" id="copyBriefBtn">
-            Copy Brief
-          </button>
+        <button type="button" class="btn-white" id="sendEmailBtn" style="width:100%; margin-top:4px;">
+          Send Email Inquiry ↗
+        </button>
+        <div class="sub-actions">
+          <button type="button" id="openGhIssue">Or open GitHub Issue</button>
+          <span>·</span>
+          <button type="button" id="copyBriefBtn">Copy Brief</button>
         </div>
-        <div class="copy-toast" id="copyToast" aria-live="polite"></div>
+        <div class="copy-toast" id="copyToast" aria-live="polite" style="text-align:center;"></div>
       </div>
     </div>
   </section>
@@ -1160,21 +1216,27 @@
       });
     });
 
+    let selectedBudget = "$300";
+    document.querySelectorAll("#budgetChips .b-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#budgetChips .b-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        selectedBudget = chip.dataset.val;
+      });
+    });
+
     function buildBriefText() {
       const type = document.getElementById("reqType").value;
-      const target = document.getElementById("reqTarget").value.trim() || "(Specify target marketplace / actor)";
-      const vol = document.getElementById("reqVol").value.trim() || "(Specify monthly volume & format)";
-      const budgetPreset = document.getElementById("reqBudget").value;
+      const target = document.getElementById("reqTarget").value.trim() || "(Specify target marketplace & monthly volume)";
       const customOffer = document.getElementById("reqCustomOffer").value.trim();
-      const budget = customOffer ? `${customOffer} (Tier: ${budgetPreset})` : budgetPreset;
+      const budget = customOffer ? `${customOffer} (Selected: ${selectedBudget})` : selectedBudget;
       const notes = document.getElementById("reqNotes").value.trim() || "(Additional schema, markets, or SLA requirements)";
       return [
         "### JiStudio Custom API / High-Volume Inquiry",
-        `- **Type**: ${type}`,
-        `- **Target Platform(s)**: ${target}`,
-        `- **Monthly Volume & Format**: ${vol}`,
-        `- **Proposed Budget / Offer**: ${budget}`,
-        `- **Requirements**: ${notes}`,
+        `- **Service**: ${type}`,
+        `- **Target & Volume**: ${target}`,
+        `- **Proposed Offer / Budget**: ${budget}`,
+        `- **Notes**: ${notes}`,
       ].join("\n");
     }
 

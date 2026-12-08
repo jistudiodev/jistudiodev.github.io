@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JiStudio — E-Commerce, TikTok Shop, Shopee, 1688, Solana &amp; YouTube APIs + MCP Servers</title>
+  <meta name="description" content="Zero-dependency Python &amp; Node.js SDKs, runnable Claude/Cursor MCP servers, Postman collections, and 9 free n8n templates for Shopee, TikTok Shop, 1688, Goofish, Solana, Skyscanner &amp; YouTube." />
+  <link rel="canonical" href="https://jistudiodev.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="JiStudio — E-Commerce, TikTok Shop, Shopee, 1688, Solana &amp; YouTube APIs + MCP Servers" />
+  <meta property="og:description" content="Zero-dependency Python &amp; Node.js SDKs, runnable Claude/Cursor MCP servers, Postman collections, and 9 free n8n templates for Shopee, TikTok Shop, 1688, Goofish, Solana, Skyscanner &amp; YouTube." />
+  <meta property="og:url" content="https://jistudiodev.github.io/" />
+  <meta property="og:image" content="https://api.apify.com/v2/key-value-stores/0J5jsCbmj4kPfyj6H/records/rapid-shopee-hero-v1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JiStudio — E-Commerce, TikTok Shop, Shopee, 1688, Solana &amp; YouTube APIs + MCP Servers" />
+  <meta name="twitter:description" content="Zero-dependency Python &amp; Node.js SDKs, runnable Claude/Cursor MCP servers, Postman collections, and 9 free n8n templates for Shopee, TikTok Shop, 1688, Goofish, Solana, Skyscanner &amp; YouTube." />
+  <meta name="twitter:image" content="https://api.apify.com/v2/key-value-stores/0J5jsCbmj4kPfyj6H/records/rapid-shopee-hero-v1.png" />
+  <style>
+:root { --bg:#0b0f17; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --accent:#38bdf8; --green:#34d399; --amber:#fbbf24; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:1060px; margin:0 auto; padding:24px 20px 64px; }
+nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:28px; }
+.brand { font-weight:800; font-size:1.1rem; color:#fff; letter-spacing:-0.02em; }
+.nav-links { display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }
+.hero { background:linear-gradient(135deg,#111827 0%,#0f172a 100%); border:1px solid var(--border); border-radius:16px; padding:28px; margin-bottom:28px; }
+.hero h1 { margin:0 0 10px; font-size:clamp(1.6rem,3vw,2.3rem); line-height:1.2; color:#fff; }
+.hero p { margin:0 0 18px; color:var(--muted); max-width:780px; }
+.hero img.banner { width:100%; max-width:860px; border-radius:12px; border:1px solid var(--border); margin:14px 0 18px; display:block; }
+.badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.badge { background:#1e293b; color:#e2e8f0; border:1px solid #334155; padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:600; }
+.badge.green { border-color:#065f46; color:var(--green); background:#064e3b44; }
+.ctas { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.btn { display:inline-block; padding:10px 16px; border-radius:10px; font-weight:700; font-size:0.9rem; border:1px solid var(--border); background:#1f2937; color:#fff; }
+.btn.primary { background:var(--accent); color:#0b0f17; border-color:var(--accent); }
+.btn.green { background:var(--green); color:#0b0f17; border-color:var(--green); }
+.btn:hover { opacity:0.92; text-decoration:none; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; margin:20px 0 32px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; }
+.card h3 { margin:0 0 8px; color:#fff; font-size:1.08rem; }
+.card p { margin:0 0 14px; color:var(--muted); font-size:0.92rem; }
+.card .meta { font-size:0.8rem; color:var(--amber); margin-bottom:10px; font-weight:600; }
+pre { background:#06090f; border:1px solid var(--border); border-radius:12px; padding:16px; overflow-x:auto; font-size:0.85rem; line-height:1.5; position:relative; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+.section-title { margin:32px 0 12px; font-size:1.35rem; color:#fff; }
+.faq-item { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:10px; }
+.faq-item h4 { margin:0 0 6px; color:#fff; }
+.faq-item p { margin:0; color:var(--muted); font-size:0.93rem; }
+footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.85rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "JiStudio", "url": "https://jistudiodev.github.io", "sameAs": ["https://github.com/jistudiodev", "https://apify.com/jistudio", "https://rapidapi.com/Techssss/api/shopee-e-commerce-live-affiliate-intelligence"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "JiStudio APIs & MCP Hub", "url": "https://jistudiodev.github.io"}</script>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+  <a class="brand" href="./">JiStudio APIs &amp; MCP Hub</a>
+  <div class="nav-links">
+    <a href="shopee-api/">Shopee</a>
+    <a href="tiktok-shop-mcp/">TikTok Shop</a>
+    <a href="solana-x-intel/">Solana &amp; X</a>
+    <a href="skyscanner-flights/">Skyscanner</a>
+    <a href="china-sourcing-1688-goofish/">1688 &amp; Goofish</a>
+    <a href="vinted-scraper/">Vinted</a>
+    <a href="tokopedia-scraper/">Tokopedia</a>
+    <a href="youtube-transcript-mcp/">YouTube MCP</a>
+    <a href="https://github.com/jistudiodev" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</nav>
+    <section class="hero">
+  <div class="badges">
+    <span class="badge green">66 Verified RapidAPI Endpoints · 9.5 Popularity</span>
+    <span class="badge green">25 Public Zero-Proxy Apify Actors</span>
+    <span class="badge">Zero-Dependency Python &amp; Node.js SDKs</span>
+    <span class="badge">Claude / Cursor MCP Servers</span>
+  </div>
+  <h1>Real-Time E-Commerce, Social, Travel &amp; Web3 Data APIs</h1>
+  <p>Structured JSON APIs, runnable zero-dependency <strong>MCP servers</strong>, <strong>Postman v2.1 collections</strong>, and <strong>12 free n8n workflow templates</strong> for Shopee (8 markets), TikTok Shop (22+ countries), Solana/Base X-Intel, 1688, Goofish (闲鱼), Skyscanner, and YouTube Transcripts.</p>
+  <div class="ctas">
+    <a class="btn primary" href="https://github.com/jistudiodev" target="_blank" rel="noopener">Explore GitHub Profile (14 Repos)</a>
+    <a class="btn green" href="https://github.com/jistudiodev/free-n8n-ecommerce-workflows" target="_blank" rel="noopener">12 Free n8n Workflows</a>
+    <a class="btn" href="https://apify.com/jistudio" target="_blank" rel="noopener">Apify Cloud Suite</a>
+  </div>
+</section>
+
+<h2 class="section-title">API Verticals, SDKs &amp; MCP Servers</h2>
+<div class="grid">
+  <div class="card">
+      <div>
+        <div class="meta">18+ EU, UK, US &amp; AU Domains · Zero Proxy @ 256 MB</div>
+        <h3><a href="vinted-scraper/">Vinted Marketplace Scraper &amp; SDK (Buyer Fees &amp; Wardrobes)</a></h3>
+        <p>Extract Vinted catalog listings, true total checkout price with buyer protection fees, sizes, conditions, full descriptions, seller wardrobes &amp; brand directories across 18+ countries.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn primary" href="vinted-scraper/">Docs &amp; Code →</a>
+        <a class="btn" href="https://apify.com/jistudio/vinted-scraper" target="_blank" rel="noopener">Apify Actor</a>
+      </div>
+    </div><div class="card">
+      <div>
+        <div class="meta">Indonesia IDR · Classic + 64-Bit Official Stores · Reviews</div>
+        <h3><a href="tokopedia-scraper/">Tokopedia Indonesia Scraper &amp; SDK (Prices, Sold Counts &amp; SKUs)</a></h3>
+        <p>Zero-proxy Tokopedia search, IDR pricing, parsed &quot;rb+&quot; sold counts, variant SKUs, classic &amp; 64-bit Official Store catalogs, and privacy-masked buyer reviews.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn primary" href="tokopedia-scraper/">Docs &amp; Code →</a>
+        <a class="btn" href="https://apify.com/jistudio/tokopedia-scraper" target="_blank" rel="noopener">Apify Actor</a>
+      </div>
+    </div><div class="card">
+      <div>
+        <div class="meta">8 Markets (VN/ID/TH/PH/MY/SG/TW/BR) · Exact Unrounded Sold Count</div>
+        <h3><a href="shopee-api/">Shopee Global API, Python/Node SDK &amp; MCP Server (8 Markets)</a></h3>
+        <p>Extract exact unrounded Shopee sold counts, monthly sales velocity, live prices, Live bags, batch 20 SKUs &amp; affiliate links across VN, ID, TH, PH, MY, SG, TW, and BR. Zero cookies.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn primary" href="shopee-api/">Docs &amp; Code →</a>
+        <a class="btn" href="https://github.com/jistudiodev/shopee-api-sdk" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div><div class="card">
+      <div>
+        <div class="meta">43 Live Endpoints · 22+ Countries</div>
+        <h3><a href="tiktok-shop-mcp/">TikTok &amp; TikTok Shop API (43 Endpoints) + Remote &amp; Stdio MCP Server</a></h3>
+        <p>43 live TikTok &amp; TikTok Shop endpoints across 22+ countries: no-watermark HD MP4, Whisper VTT transcripts, TikTok Shop SKUs, sellers, trending US/SEA keywords &amp; MCP server.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn primary" href="tiktok-shop-mcp/">Docs &amp; Code →</a>
+        <a class="btn" href="https://github.com/jistudiodev/tiktok-shop-mcp" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div><div class="card">
+      <div>
+        <div class="meta">4-in-1 Token + X Audit · Solana &amp; Base Chains</div>
+        <h3><a href="solana-x-intel/">Solana &amp; Base Pump.fun Token X-Intel &amp; Twitter (X) API SDK</a></h3>
+        <p>4-in-1 Solana &amp; Base token contract audit (live price, FDV, multi-DEX liquidity, holder risk, X profile momentum) plus zero-cookie Twitter (X) tweets, timelines &amp; thread unrolling.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn primary" href="solana-x-intel/">Docs &amp; Code →</a>
+        <a class="btn" href="https://github.com/jistudiodev/solana-x-intel-sdk" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div><div class="card">
+      <div>
+        <div class="meta">Multi-Airline Live Fares · Economy to First Class</div>
+        <h3><a href="skyscanner-flights/">Skyscanner Multi-Airline Flight Search API, SDK &amp; Fare Alert</a></h3>
+        <p>Live multi-airline Skyscanner flight search, one-way &amp; round-trip fare comparison, cabin classes, and automated n8n airfare price-drop alerts via Apify Cloud.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn primary" href="skyscanner-flights/">Docs &amp; Code →</a>
+        <a class="btn" href="https://github.com/jistudiodev/skyscanner-flights-sdk" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div><div class="card">
+      <div>
+        <div class="meta">1688 Wholesale + MOQ · Goofish / Xianyu (闲鱼)</div>
+        <h3><a href="china-sourcing-1688-goofish/">1688 Wholesale, Goofish (Xianyu / 闲鱼), AliExpress &amp; Lazada API SDK</a></h3>
+        <p>Bilingual (EN/中文) Python &amp; Node.js SDK + n8n templates for comparing 1688 China factory wholesale prices, Goofish (闲鱼) resale comps, AliExpress retail &amp; Lazada SEA.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn primary" href="china-sourcing-1688-goofish/">Docs &amp; Code →</a>
+        <a class="btn" href="https://github.com/jistudiodev/china-ecommerce-sourcing-sdk" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div><div class="card">
+      <div>
+        <div class="meta">Zero Cloud-IP Blocks · Plaintext + JSON + .SRT</div>
+        <h3><a href="youtube-transcript-mcp/">YouTube Transcript, SRT &amp; Viral Heatmap MCP Server (Cloud-IP Safe)</a></h3>
+        <p>Extract multi-language YouTube transcripts, millisecond JSON segments, .SRT captions, Top-5 Most-Replayed viral heatmap peaks &amp; cloud MP4/M4A downloads without cloud IP blocks.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn primary" href="youtube-transcript-mcp/">Docs &amp; Code →</a>
+        <a class="btn" href="https://github.com/jistudiodev/youtube-transcript-mcp" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+</div>
+
+<h2 class="section-title">Quick Resources for Developers &amp; AI Agents</h2>
+<div class="grid">
+  <div class="card">
+    <div>
+      <div class="meta">12 Plug-and-Play JSON Templates</div>
+      <h3>Free n8n E-Commerce &amp; Web3 Workflows</h3>
+      <p>Import-ready n8n templates with inline Sticky Notes for Shopee price tracking, TikTok Shop viral keywords, 1688 margin finder, Goofish arbitrage, Solana radar &amp; YouTube RAG.</p>
+    </div>
+    <a class="btn primary" href="https://github.com/jistudiodev/free-n8n-ecommerce-workflows" target="_blank" rel="noopener">Download n8n JSONs →</a>
+  </div>
+  <div class="card">
+    <div>
+      <div class="meta">66 Verified REST Endpoints</div>
+      <h3>Postman Collection v2.1 Pack</h3>
+      <p>1-click import collections for Shopee Global (13 routes), TikTok &amp; TikTok Shop (43 routes), and Twitter/X + Solana X-Intel (10 routes) with pre-configured variables.</p>
+    </div>
+    <a class="btn" href="https://github.com/jistudiodev/shopee-api-sdk/tree/main/postman" target="_blank" rel="noopener">Browse Collections →</a>
+  </div>
+  <div class="card">
+    <div>
+      <div class="meta">Curated 2026 Developer Index</div>
+      <h3>Awesome E-Commerce &amp; Social APIs</h3>
+      <p>Neutral reference index comparing structured JSON APIs, MCP servers, and n8n automation workflows across SEA, China, and global markets.</p>
+    </div>
+    <a class="btn" href="https://github.com/jistudiodev/awesome-ecommerce-social-apis" target="_blank" rel="noopener">Open Catalog →</a>
+  </div>
+</div>
+    <footer>
+      <span>© 2026 JiStudio — MIT-licensed Open-Source SDKs, MCP Servers &amp; n8n Templates</span>
+      <span><a href="https://github.com/jistudiodev">GitHub</a> · <a href="https://apify.com/jistudio">Apify Store</a> · <a href="https://rapidapi.com/Techssss/api/shopee-e-commerce-live-affiliate-intelligence">RapidAPI Hub</a> · <a href="https://jistudiodev.github.io/sitemap.xml">Sitemap</a> · <a href="https://jistudiodev.github.io/llms.txt">llms.txt</a></span>
+    </footer>
+  </div>
+</body>
+</html>

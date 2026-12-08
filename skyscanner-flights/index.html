@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skyscanner Multi-Airline Flight Search API, SDK &amp; Fare Alert</title>
+  <meta name="description" content="Live multi-airline Skyscanner flight search, one-way &amp; round-trip fare comparison, cabin classes, and automated n8n airfare price-drop alerts via Apify Cloud." />
+  <link rel="canonical" href="https://jistudiodev.github.io/skyscanner-flights/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Skyscanner Multi-Airline Flight Search API, SDK &amp; Fare Alert" />
+  <meta property="og:description" content="Live multi-airline Skyscanner flight search, one-way &amp; round-trip fare comparison, cabin classes, and automated n8n airfare price-drop alerts via Apify Cloud." />
+  <meta property="og:url" content="https://jistudiodev.github.io/skyscanner-flights/" />
+  <meta property="og:image" content="https://api.apify.com/v2/key-value-stores/0J5jsCbmj4kPfyj6H/records/skyscanner-hero-v1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Skyscanner Multi-Airline Flight Search API, SDK &amp; Fare Alert" />
+  <meta name="twitter:description" content="Live multi-airline Skyscanner flight search, one-way &amp; round-trip fare comparison, cabin classes, and automated n8n airfare price-drop alerts via Apify Cloud." />
+  <meta name="twitter:image" content="https://api.apify.com/v2/key-value-stores/0J5jsCbmj4kPfyj6H/records/skyscanner-hero-v1.png" />
+  <style>
+:root { --bg:#0b0f17; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --accent:#38bdf8; --green:#34d399; --amber:#fbbf24; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:1060px; margin:0 auto; padding:24px 20px 64px; }
+nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:28px; }
+.brand { font-weight:800; font-size:1.1rem; color:#fff; letter-spacing:-0.02em; }
+.nav-links { display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }
+.hero { background:linear-gradient(135deg,#111827 0%,#0f172a 100%); border:1px solid var(--border); border-radius:16px; padding:28px; margin-bottom:28px; }
+.hero h1 { margin:0 0 10px; font-size:clamp(1.6rem,3vw,2.3rem); line-height:1.2; color:#fff; }
+.hero p { margin:0 0 18px; color:var(--muted); max-width:780px; }
+.hero img.banner { width:100%; max-width:860px; border-radius:12px; border:1px solid var(--border); margin:14px 0 18px; display:block; }
+.badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.badge { background:#1e293b; color:#e2e8f0; border:1px solid #334155; padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:600; }
+.badge.green { border-color:#065f46; color:var(--green); background:#064e3b44; }
+.ctas { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.btn { display:inline-block; padding:10px 16px; border-radius:10px; font-weight:700; font-size:0.9rem; border:1px solid var(--border); background:#1f2937; color:#fff; }
+.btn.primary { background:var(--accent); color:#0b0f17; border-color:var(--accent); }
+.btn.green { background:var(--green); color:#0b0f17; border-color:var(--green); }
+.btn:hover { opacity:0.92; text-decoration:none; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; margin:20px 0 32px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; }
+.card h3 { margin:0 0 8px; color:#fff; font-size:1.08rem; }
+.card p { margin:0 0 14px; color:var(--muted); font-size:0.92rem; }
+.card .meta { font-size:0.8rem; color:var(--amber); margin-bottom:10px; font-weight:600; }
+pre { background:#06090f; border:1px solid var(--border); border-radius:12px; padding:16px; overflow-x:auto; font-size:0.85rem; line-height:1.5; position:relative; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+.section-title { margin:32px 0 12px; font-size:1.35rem; color:#fff; }
+.faq-item { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:10px; }
+.faq-item h4 { margin:0 0 6px; color:#fff; }
+.faq-item p { margin:0; color:var(--muted); font-size:0.93rem; }
+footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.85rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Skyscanner Multi-Airline Flight Search API, SDK & Fare Alert", "applicationCategory": "DeveloperApplication", "operatingSystem": "Cross-Platform", "url": "https://jistudiodev.github.io/skyscanner-flights/", "description": "Live multi-airline Skyscanner flight search, one-way & round-trip fare comparison, cabin classes, and automated n8n airfare price-drop alerts via Apify Cloud.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Skyscanner Flights SDK support round-trip and cabin classes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pass optional return_date and cabin_class (economy, premium_economy, business, first) plus target currency and market."}}, {"@type": "Question", "name": "Can I run scheduled fare drop alerts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Import 08-skyscanner-flight-fare-drop-alert.json into n8n or schedule runs directly on Apify Store."}}]}</script>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+  <a class="brand" href="../">JiStudio APIs &amp; MCP Hub</a>
+  <div class="nav-links">
+    <a href="../shopee-api/">Shopee</a>
+    <a href="../tiktok-shop-mcp/">TikTok Shop</a>
+    <a href="../solana-x-intel/">Solana &amp; X</a>
+    <a href="../skyscanner-flights/">Skyscanner</a>
+    <a href="../china-sourcing-1688-goofish/">1688 &amp; Goofish</a>
+    <a href="../youtube-transcript-mcp/">YouTube MCP</a>
+    <a href="https://github.com/jistudiodev" target="_blank" rel="noopener">GitHub Org</a>
+  </div>
+</nav>
+    <section class="hero">
+  <div class="badges"><span class="badge">Multi-Airline Live Fares</span><span class="badge">Economy to First Class</span><span class="badge">Zero-Dep Python &amp; Node SDK</span><span class="badge">n8n Fare Drop Alert</span></div>
+  <h1>Skyscanner Multi-Airline Flight Search API, SDK &amp; Fare Alert</h1>
+  <p>Live multi-airline Skyscanner flight search, one-way &amp; round-trip fare comparison, cabin classes, and automated n8n airfare price-drop alerts via Apify Cloud.</p>
+  <img class="banner" src="https://api.apify.com/v2/key-value-stores/0J5jsCbmj4kPfyj6H/records/skyscanner-hero-v1.png" alt="Skyscanner Multi-Airline Flight Search API, SDK &amp; Fare Alert" loading="lazy" />
+  <div class="ctas"><a class="btn green" href="https://apify.com/jistudio/skyscanner-flights-scraper" target="_blank" rel="noopener">Run on Apify Cloud</a><a class="btn" href="https://github.com/jistudiodev/skyscanner-flights-sdk" target="_blank" rel="noopener">GitHub SDK (MIT)</a><a class="btn" href="https://github.com/jistudiodev/free-n8n-ecommerce-workflows/blob/main/workflows/08-skyscanner-flight-fare-drop-alert.json" target="_blank" rel="noopener">Free n8n JSON</a></div>
+</section>
+
+<h2 class="section-title">1. Zero-Dependency Python Quickstart</h2>
+<pre><code>from skyscanner_sdk import SkyscannerClient
+
+client = SkyscannerClient(apify_token=&quot;YOUR_APIFY_TOKEN&quot;)
+flights = client.search_flights(
+    origin=&quot;SGN&quot;, destination=&quot;NRT&quot;, depart_date=&quot;2026-12-20&quot;, currency=&quot;USD&quot;, max_results=10
+)
+print(&quot;Cheapest fare:&quot;, flights[0])</code></pre>
+
+<h2 class="section-title">2. MCP Server / CLI Setup</h2>
+<pre><code>export APIFY_TOKEN=&quot;YOUR_APIFY_TOKEN&quot;
+python examples/fare_watch.py SGN NRT 2026-12-20</code></pre>
+
+<h2 class="section-title">Frequently Asked Questions</h2>
+<div class="faq-item"><h4>Does Skyscanner Flights SDK support round-trip and cabin classes?</h4><p>Yes. Pass optional return_date and cabin_class (economy, premium_economy, business, first) plus target currency and market.</p></div><div class="faq-item"><h4>Can I run scheduled fare drop alerts?</h4><p>Yes. Import 08-skyscanner-flight-fare-drop-alert.json into n8n or schedule runs directly on Apify Store.</p></div>
+    <footer>
+      <span>© 2026 JiStudio — MIT-licensed Open-Source SDKs, MCP Servers &amp; n8n Templates</span>
+      <span><a href="https://github.com/jistudiodev">GitHub</a> · <a href="https://apify.com/jistudio">Apify Store</a> · <a href="https://rapidapi.com/Techssss/api/shopee-e-commerce-live-affiliate-intelligence">RapidAPI Hub</a> · <a href="https://jistudiodev.github.io/sitemap.xml">Sitemap</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# JiStudio — Zero-Proxy E-Commerce, Social, Travel & B2B Intelligence APIs
+
+> Hub: https://jistudiodev.github.io
+> Apify Store: https://apify.com/jistudio
+> GitHub: https://github.com/jistudiodev
+
+## Core Flagship Zero-Proxy Apify Actors ($0 start fee, 256 MB RAM)
+- Vinted Marketplace Scraper (`jistudio/vinted-scraper`): https://apify.com/jistudio/vinted-scraper — 18+ EU/UK/US/AU domains, buyer protection fees, seller wardrobes, brand search ($2.00->1.30/1K). SDK: https://github.com/jistudiodev/vinted-scraper-api
+- Tokopedia Indonesia Scraper (`jistudio/tokopedia-scraper`): https://apify.com/jistudio/tokopedia-scraper — IDR prices, parsed rb+ sold counts, classic & 64-bit Official Stores, SKU variants, masked reviews ($1.50->0.975/1K). SDK: https://github.com/jistudiodev/tokopedia-scraper-api
+- Shopee Global Scraper (`jistudio/shopee-scraper`): https://apify.com/jistudio/shopee-scraper — 8 markets (VN/ID/TH/PH/MY/SG/TW/BR), unrounded sold counts, Live bags, shop profiles ($0.95->0.65/1K). SDK: https://github.com/jistudiodev/shopee-api-sdk
+- TikTok & TikTok Shop Scraper (`jistudio/tiktok-shop-scraper`): https://apify.com/jistudio/tiktok-shop-scraper — 22+ countries, SEA/US/UK shop cart anchors, watermark-free MP4 ($1.80->1.20/1K). SDK/MCP: https://github.com/jistudiodev/tiktok-shop-mcp
+- Goofish / Xianyu Scraper (`jistudio/goofish-xianyu-scraper`): https://apify.com/jistudio/goofish-xianyu-scraper — China C2C resale, wantCount, seller credit ($2.00->1.40/1K).
+- 1688 Wholesale Scraper (`jistudio/1688-wholesale-scraper`): https://apify.com/jistudio/1688-wholesale-scraper — China factory wholesale & MOQ ($0.95->0.65/1K).
+- Shopify Store Spy (`jistudio/shopify-store-products-spy`): https://apify.com/jistudio/shopify-store-products-spy — Variants, bestsellers, 50+ installed Shopify apps ($0.75/1K products).
+- Airbnb Listings & Prices (`jistudio/airbnb-listings-prices-scraper`): https://apify.com/jistudio/airbnb-listings-prices-scraper — 48 stay & pricing fields without browser ($1.50/1K).
+- Skyscanner Flights (`jistudio/skyscanner-flights-scraper`): https://apify.com/jistudio/skyscanner-flights-scraper — Multi-airline fares & everywhere routes ($1.20->0.80/1K).
+- Apple App Store & Google Play ASO (`jistudio/appstore-google-play-reviews-aso`): https://apify.com/jistudio/appstore-google-play-reviews-aso — Reviews & ASO ($0.12/1K).
+- B2B Buying Intent, SEC Form D / YC, Global Gov Tenders, Biotech FDA, Redfin Deals, US Off-Market Permits, Seek AU/NZ Jobs: https://apify.com/jistudio
+
+## Automation & AI Agent Integrations
+- Free n8n Templates (12 JSON workflows): https://github.com/jistudiodev/free-n8n-ecommerce-workflows
+- Claude/Cursor MCP Servers: shopee-mcp-server, tiktok-shop-mcp, youtube-transcript-mcp

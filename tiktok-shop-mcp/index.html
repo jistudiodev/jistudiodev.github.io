@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TikTok &amp; TikTok Shop API (43 Endpoints) + Remote &amp; Stdio MCP Server</title>
+  <meta name="description" content="43 live TikTok &amp; TikTok Shop endpoints across 22+ countries: no-watermark HD MP4, Whisper VTT transcripts, TikTok Shop SKUs, sellers, trending US/SEA keywords &amp; MCP server." />
+  <link rel="canonical" href="https://jistudiodev.github.io/tiktok-shop-mcp/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TikTok &amp; TikTok Shop API (43 Endpoints) + Remote &amp; Stdio MCP Server" />
+  <meta property="og:description" content="43 live TikTok &amp; TikTok Shop endpoints across 22+ countries: no-watermark HD MP4, Whisper VTT transcripts, TikTok Shop SKUs, sellers, trending US/SEA keywords &amp; MCP server." />
+  <meta property="og:url" content="https://jistudiodev.github.io/tiktok-shop-mcp/" />
+  <meta property="og:image" content="https://api.apify.com/v2/key-value-stores/0J5jsCbmj4kPfyj6H/records/rapid-tiktok-hero-v1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TikTok &amp; TikTok Shop API (43 Endpoints) + Remote &amp; Stdio MCP Server" />
+  <meta name="twitter:description" content="43 live TikTok &amp; TikTok Shop endpoints across 22+ countries: no-watermark HD MP4, Whisper VTT transcripts, TikTok Shop SKUs, sellers, trending US/SEA keywords &amp; MCP server." />
+  <meta name="twitter:image" content="https://api.apify.com/v2/key-value-stores/0J5jsCbmj4kPfyj6H/records/rapid-tiktok-hero-v1.png" />
+  <style>
+:root { --bg:#0b0f17; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --accent:#38bdf8; --green:#34d399; --amber:#fbbf24; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:1060px; margin:0 auto; padding:24px 20px 64px; }
+nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:28px; }
+.brand { font-weight:800; font-size:1.1rem; color:#fff; letter-spacing:-0.02em; }
+.nav-links { display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }
+.hero { background:linear-gradient(135deg,#111827 0%,#0f172a 100%); border:1px solid var(--border); border-radius:16px; padding:28px; margin-bottom:28px; }
+.hero h1 { margin:0 0 10px; font-size:clamp(1.6rem,3vw,2.3rem); line-height:1.2; color:#fff; }
+.hero p { margin:0 0 18px; color:var(--muted); max-width:780px; }
+.hero img.banner { width:100%; max-width:860px; border-radius:12px; border:1px solid var(--border); margin:14px 0 18px; display:block; }
+.badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.badge { background:#1e293b; color:#e2e8f0; border:1px solid #334155; padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:600; }
+.badge.green { border-color:#065f46; color:var(--green); background:#064e3b44; }
+.ctas { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.btn { display:inline-block; padding:10px 16px; border-radius:10px; font-weight:700; font-size:0.9rem; border:1px solid var(--border); background:#1f2937; color:#fff; }
+.btn.primary { background:var(--accent); color:#0b0f17; border-color:var(--accent); }
+.btn.green { background:var(--green); color:#0b0f17; border-color:var(--green); }
+.btn:hover { opacity:0.92; text-decoration:none; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; margin:20px 0 32px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; }
+.card h3 { margin:0 0 8px; color:#fff; font-size:1.08rem; }
+.card p { margin:0 0 14px; color:var(--muted); font-size:0.92rem; }
+.card .meta { font-size:0.8rem; color:var(--amber); margin-bottom:10px; font-weight:600; }
+pre { background:#06090f; border:1px solid var(--border); border-radius:12px; padding:16px; overflow-x:auto; font-size:0.85rem; line-height:1.5; position:relative; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+.section-title { margin:32px 0 12px; font-size:1.35rem; color:#fff; }
+.faq-item { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:10px; }
+.faq-item h4 { margin:0 0 6px; color:#fff; }
+.faq-item p { margin:0; color:var(--muted); font-size:0.93rem; }
+footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.85rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "TikTok & TikTok Shop API (43 Endpoints) + Remote & Stdio MCP Server", "applicationCategory": "DeveloperApplication", "operatingSystem": "Cross-Platform", "url": "https://jistudiodev.github.io/tiktok-shop-mcp/", "description": "43 live TikTok & TikTok Shop endpoints across 22+ countries: no-watermark HD MP4, Whisper VTT transcripts, TikTok Shop SKUs, sellers, trending US/SEA keywords & MCP server.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need TikTok cookies or proxies?", "acceptedAnswer": {"@type": "Answer", "text": "No. All 43 endpoints run zero-cookie at the edge with automatic regional routing across 22+ countries including US, GB, VN, ID, TH, MY, PH, SG, and BR."}}, {"@type": "Question", "name": "Does it support TikTok Shop products and trending keywords?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Dedicated endpoints cover TikTok Shop SKU details, seller storefronts, creator showcases, live shopping rooms, and US/SEA trending buyer keywords."}}, {"@type": "Question", "name": "Is there a Postman collection available?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A 43-route Postman Collection v2.1 JSON is included directly inside jistudiodev/tiktok-shop-mcp."}}]}</script>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+  <a class="brand" href="../">JiStudio APIs &amp; MCP Hub</a>
+  <div class="nav-links">
+    <a href="../shopee-api/">Shopee</a>
+    <a href="../tiktok-shop-mcp/">TikTok Shop</a>
+    <a href="../solana-x-intel/">Solana &amp; X</a>
+    <a href="../skyscanner-flights/">Skyscanner</a>
+    <a href="../china-sourcing-1688-goofish/">1688 &amp; Goofish</a>
+    <a href="../youtube-transcript-mcp/">YouTube MCP</a>
+    <a href="https://github.com/jistudiodev" target="_blank" rel="noopener">GitHub Org</a>
+  </div>
+</nav>
+    <section class="hero">
+  <div class="badges"><span class="badge">43 Live Endpoints</span><span class="badge">22+ Countries</span><span class="badge">No-Watermark HD MP4 + Whisper VTT</span><span class="badge">Remote &amp; Stdio MCP</span></div>
+  <h1>TikTok &amp; TikTok Shop API (43 Endpoints) + Remote &amp; Stdio MCP Server</h1>
+  <p>43 live TikTok &amp; TikTok Shop endpoints across 22+ countries: no-watermark HD MP4, Whisper VTT transcripts, TikTok Shop SKUs, sellers, trending US/SEA keywords &amp; MCP server.</p>
+  <img class="banner" src="https://api.apify.com/v2/key-value-stores/0J5jsCbmj4kPfyj6H/records/rapid-tiktok-hero-v1.png" alt="TikTok &amp; TikTok Shop API (43 Endpoints) + Remote &amp; Stdio MCP Server" loading="lazy" />
+  <div class="ctas"><a class="btn primary" href="https://rapidapi.com/Techssss/api/tiktok-data-tiktok-shop-no-watermark-video/playground" target="_blank" rel="noopener">Test Live on RapidAPI →</a><a class="btn green" href="https://apify.com/jistudio/tiktok-shop-scraper" target="_blank" rel="noopener">Run on Apify Cloud</a><a class="btn" href="https://github.com/jistudiodev/tiktok-shop-mcp" target="_blank" rel="noopener">GitHub SDK (MIT)</a><a class="btn" href="https://github.com/jistudiodev/free-n8n-ecommerce-workflows/blob/main/workflows/03-tiktok-shop-viral-keywords-alert.json" target="_blank" rel="noopener">Free n8n JSON</a></div>
+</section>
+
+<h2 class="section-title">1. Zero-Dependency Python Quickstart</h2>
+<pre><code>from tiktok_shop_sdk import TikTokShopClient
+
+client = TikTokShopClient(rapidapi_key=&quot;YOUR_RAPIDAPI_KEY&quot;)
+kw = client.get_shop_trending_keywords(region=&quot;US&quot;, count=5)
+print(&quot;US TikTok Shop Keywords:&quot;, [k[&quot;keyword&quot;] for k in kw[&quot;trending_shop_keywords&quot;]])
+
+vid = client.get_video(&quot;https://www.tiktok.com/@tiktok/video/7106594312292453675&quot;)
+print(&quot;Views:&quot;, vid[&quot;data&quot;][&quot;metrics&quot;][&quot;views&quot;])</code></pre>
+
+<h2 class="section-title">2. MCP Server / CLI Setup</h2>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;tiktok-shop&quot;: {
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [&quot;/path/to/tiktok-shop-mcp/bin/tiktok-mcp.mjs&quot;],
+      &quot;env&quot;: { &quot;RAPIDAPI_KEY&quot;: &quot;YOUR_RAPIDAPI_KEY&quot; }
+    }
+  }
+}</code></pre>
+
+<h2 class="section-title">Frequently Asked Questions</h2>
+<div class="faq-item"><h4>Do I need TikTok cookies or proxies?</h4><p>No. All 43 endpoints run zero-cookie at the edge with automatic regional routing across 22+ countries including US, GB, VN, ID, TH, MY, PH, SG, and BR.</p></div><div class="faq-item"><h4>Does it support TikTok Shop products and trending keywords?</h4><p>Yes. Dedicated endpoints cover TikTok Shop SKU details, seller storefronts, creator showcases, live shopping rooms, and US/SEA trending buyer keywords.</p></div><div class="faq-item"><h4>Is there a Postman collection available?</h4><p>Yes. A 43-route Postman Collection v2.1 JSON is included directly inside jistudiodev/tiktok-shop-mcp.</p></div>
+    <footer>
+      <span>© 2026 JiStudio — MIT-licensed Open-Source SDKs, MCP Servers &amp; n8n Templates</span>
+      <span><a href="https://github.com/jistudiodev">GitHub</a> · <a href="https://apify.com/jistudio">Apify Store</a> · <a href="https://rapidapi.com/Techssss/api/shopee-e-commerce-live-affiliate-intelligence">RapidAPI Hub</a> · <a href="https://jistudiodev.github.io/sitemap.xml">Sitemap</a></span>
+    </footer>
+  </div>
+</body>
+</html>

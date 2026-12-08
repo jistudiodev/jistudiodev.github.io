@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tokopedia Indonesia Scraper API (Prices, Sold Counts & Reviews) | JiStudio</title>
+  <meta name="description" content="Extract Tokopedia search results, IDR pricing, parsed 'rb+' sold counts, variant SKUs, classic and 64-bit Official Store catalogs, and privacy-masked buyer reviews." />
+  <link rel="canonical" href="https://jistudiodev.github.io/tokopedia-scraper/" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Tokopedia Indonesia Scraper API (Prices, Sold Counts & Reviews)", "applicationCategory": "DeveloperApplication", "operatingSystem": "Cloud", "url": "https://apify.com/jistudio/tokopedia-scraper"}</script>
+  <style>
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:#0b0f17; color:#f3f4f6; line-height:1.65; }
+    .wrap { max-width:920px; margin:0 auto; padding:32px 20px 64px; }
+    a { color:#38bdf8; text-decoration:none; }
+    .badge { display:inline-block; background:#064e3b55; color:#34d399; border:1px solid #065f46; padding:4px 12px; border-radius:999px; font-size:0.82rem; font-weight:600; }
+    h1 { font-size:2rem; color:#fff; margin:12px 0; }
+    .btn { display:inline-block; padding:10px 16px; border-radius:10px; font-weight:700; background:#38bdf8; color:#0b0f17; margin-right:10px; }
+    .btn.sec { background:#1f2937; color:#fff; border:1px solid #334155; }
+    pre { background:#06090f; border:1px solid #1f2937; border-radius:12px; padding:16px; overflow-x:auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="../">← Back to JiStudio API &amp; MCP Hub</a></p>
+    <span class="badge">Zero-Proxy · 256 MB RAM · Classic & 64-Bit Shops</span>
+    <h1>Tokopedia Indonesia Scraper API &amp; SDK</h1>
+    <p>Extract Tokopedia search results, IDR pricing, parsed 'rb+' sold counts, variant SKUs, classic and 64-bit Official Store catalogs, and privacy-masked buyer reviews.</p>
+    <p>
+      <a class="btn" href="https://apify.com/jistudio/tokopedia-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
+      <a class="btn sec" href="https://github.com/jistudiodev/tokopedia-scraper-api" target="_blank" rel="noopener">GitHub SDK &amp; n8n Workflow</a>
+    </p>
+    <h2>Python Quickstart (Zero Dependencies)</h2>
+    <pre><code>import json, urllib.request, os
+
+req = urllib.request.Request(
+    f"https://api.apify.com/v2/acts/jistudio~tokopedia-scraper/run-sync-get-dataset-items?token={os.environ['APIFY_TOKEN']}&amp;memory=256",
+    data=json.dumps({"mode": "search_products", "keywords": ["skintific"], "officialStoreOnly": True, "maxItems": 20}).encode(),
+    headers={"Content-Type": "application/json"},
+    method="POST",
+)
+products = json.loads(urllib.request.urlopen(req).read().decode())
+print(products[0]["title"], products[0]["priceFormatted"], products[0]["soldCount"])</code></pre>
+  </div>
+</body>
+</html>

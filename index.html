@@ -6,6 +6,8 @@
   <title>JiStudio — Zero-Proxy Data APIs, Custom Scrapers &amp; Enterprise Pipelines</title>
   <meta name="description" content="JiStudio builds 256 MB zero-proxy Apify scrapers, custom high-volume APIs, Python/Node SDKs, MCP servers, and n8n workflows for Vinted, Tokopedia, Shopee, TikTok Shop, 1688, Goofish &amp; B2B intelligence." />
   <link rel="canonical" href="https://jistudiodev.github.io/" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="JiStudio — We Turn Live Market Data Into Reliable APIs" />
   <meta property="og:description" content="25+ zero-proxy public Apify actors, custom private APIs for high-volume teams, MCP servers for Claude/Cursor, and 12 free n8n templates." />
@@ -21,6 +23,7 @@
     "@type": "Organization",
     "name": "JiStudio",
     "url": "https://jistudiodev.github.io",
+    "logo": "https://jistudiodev.github.io/assets/logo.png",
     "email": "johnowenst1@gmail.com",
     "description": "Data engineering studio building zero-proxy commerce scrapers, custom high-volume APIs, MCP servers, and automation templates.",
     "sameAs": [
@@ -84,20 +87,14 @@
       font-weight: 900;
       font-size: 1.35rem;
       letter-spacing: -0.04em;
-      color: #1d4ed8;
+      color: #0a0a0d;
     }
-    .logo-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb 0%, #6d28d9 100%);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 0.92rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.22);
+    .logo-img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
     }
     .logo span.sub {
       display: block;
@@ -1029,7 +1026,7 @@
   <div class="topbar-wrap">
     <header class="topbar">
       <a class="logo" href="./">
-        <span class="logo-mark">Ji</span>
+        <img class="logo-img" src="assets/logo.png" alt="JiStudio" width="40" height="40" />
         <span>JiStudio<span class="sub">Data &amp; API Engineering</span></span>
       </a>
       <nav class="nav" aria-label="Main navigation">

@@ -1458,6 +1458,11 @@
         </div>
 
         <div class="field">
+          <label for="reqEmail">Your Work Email (for reply)</label>
+          <input id="reqEmail" type="email" placeholder="you@company.com" />
+        </div>
+
+        <div class="field">
           <label for="reqTarget">Target Platform &amp; Monthly Volume</label>
           <input id="reqTarget" type="text" placeholder="e.g. Vinted EU + Tokopedia — 2M items/mo" />
         </div>
@@ -1480,10 +1485,12 @@
         </div>
 
         <button type="button" class="btn-white" id="sendEmailBtn" style="width:100%; margin-top:4px;">
-          Send Email Inquiry ↗
+          Send Inquiry Directly ↗
         </button>
         <div class="sub-actions">
-          <button type="button" id="openGhIssue">Or open GitHub Issue</button>
+          <button type="button" id="openMailClient">Open Mail App</button>
+          <span>·</span>
+          <button type="button" id="openGhIssue">GitHub Issue</button>
           <span>·</span>
           <button type="button" id="copyBriefBtn">Copy Brief</button>
         </div>
@@ -1899,12 +1906,14 @@
 
     function buildBriefText() {
       const type = document.getElementById("reqType").value;
+      const email = (document.getElementById("reqEmail")?.value || "").trim() || "(Not provided)";
       const target = document.getElementById("reqTarget").value.trim() || "(Specify target marketplace & monthly volume)";
       const customOffer = document.getElementById("reqCustomOffer").value.trim();
       const budget = customOffer ? `${customOffer} (Selected: ${selectedBudget})` : selectedBudget;
       const notes = document.getElementById("reqNotes").value.trim() || "(Additional schema, markets, or SLA requirements)";
       return [
         "### JiStudio Custom API / High-Volume Inquiry",
+        `- **From**: ${email}`,
         `- **Service**: ${type}`,
         `- **Target & Volume**: ${target}`,
         `- **Proposed Offer / Budget**: ${budget}`,
@@ -1912,7 +1921,52 @@
       ].join("\n");
     }
 
-    document.getElementById("sendEmailBtn").addEventListener("click", () => {
+    document.getElementById("sendEmailBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("sendEmailBtn");
+      const toast = document.getElementById("copyToast");
+      const type = document.getElementById("reqType").value;
+      const email = (document.getElementById("reqEmail")?.value || "").trim();
+      const target = document.getElementById("reqTarget").value.trim() || "Custom API";
+      const customOffer = document.getElementById("reqCustomOffer").value.trim();
+      const budget = customOffer ? `${customOffer} (${selectedBudget})` : selectedBudget;
+      const notes = document.getElementById("reqNotes").value.trim() || "-";
+
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      toast.textContent = "";
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/johnowenst1@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: `[JiStudio Inquiry] ${type.split("(")[0].trim()} — ${target}`,
+            _template: "table",
+            _captcha: "false",
+            email: email || "visitor@jistudio.web",
+            service: type,
+            target_and_volume: target,
+            proposed_offer: budget,
+            notes: notes,
+          }),
+        });
+        if (res.ok) {
+          toast.style.color = "#86efac";
+          toast.textContent = "Inquiry sent directly to JiStudio — we'll reply within 12h!";
+          btn.textContent = "Sent ✓";
+          setTimeout(() => { btn.textContent = "Send Inquiry Directly ↗"; btn.disabled = false; }, 3000);
+          return;
+        }
+        throw new Error("HTTP " + res.status);
+      } catch {
+        btn.disabled = false;
+        btn.textContent = "Send Inquiry Directly ↗";
+        const subject = encodeURIComponent(`[JiStudio Inquiry] ${type.split("(")[0].trim()} — ${target}`);
+        const body = encodeURIComponent(buildBriefText());
+        window.location.href = `mailto:johnowenst1@gmail.com?subject=${subject}&body=${body}`;
+      }
+    });
+
+    document.getElementById("openMailClient").addEventListener("click", () => {
       const type = document.getElementById("reqType").value;
       const target = document.getElementById("reqTarget").value.trim() || "Custom API";
       const subject = encodeURIComponent(`[JiStudio Inquiry] ${type.split("(")[0].trim()} — ${target}`);

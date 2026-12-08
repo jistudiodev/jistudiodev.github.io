@@ -65,10 +65,43 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(232, 235, 240, 0.7);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(232, 235, 240, 0.6);
+      transition: box-shadow .3s ease, background .3s ease;
+    }
+    .topbar-wrap.scrolled {
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Silky Motion Keyframes & Scroll Reveal */
+    @keyframes orbSpin {
+      from { transform: rotate(0deg) scale(1.12); }
+      to { transform: rotate(360deg) scale(1.12); }
+    }
+    @keyframes orbBreathe {
+      0%, 100% { transform: translateY(-50%) scale(1); }
+      50% { transform: translateY(calc(-50% - 8px)) scale(1.025); }
+    }
+    @keyframes badgeFloat {
+      0%, 100% { transform: translateY(0) rotate(-10deg); }
+      50% { transform: translateY(-7px) rotate(-6deg); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .65s cubic-bezier(0.22, 1, 0.36, 1), transform .65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orb-swirl, .orb-wrap, .left-accent-badge { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
     .topbar {
       max-width: 1280px;
@@ -275,6 +308,8 @@
         inset 18px 20px 42px rgba(255, 240, 225, 0.68),
         0 30px 70px rgba(34, 16, 68, 0.42);
       overflow: hidden;
+      animation: orbBreathe 7.5s ease-in-out infinite;
+      will-change: transform;
     }
     .orb-swirl {
       position: absolute;
@@ -290,7 +325,8 @@
       filter: blur(22px);
       mix-blend-mode: screen;
       opacity: 0.78;
-      transform: rotate(-18deg) scale(1.1);
+      animation: orbSpin 22s linear infinite;
+      will-change: transform;
     }
     .orb-glint {
       position: absolute;
@@ -351,6 +387,7 @@
       place-items: center;
       box-shadow: 0 12px 24px rgba(109, 40, 217, 0.14);
       transform: rotate(-10deg);
+      animation: badgeFloat 4.8s ease-in-out infinite;
       z-index: 5;
     }
 
@@ -531,20 +568,26 @@
     }
     .qs-cmd button:hover { background: rgba(255,255,255,0.22); }
 
-    /* Quick Code Modal */
+    /* Quick Code Modal (Spring Transition) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(10, 10, 16, 0.62);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      display: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
       z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .24s ease;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
     .code-modal {
       width: 100%;
       max-width: 680px;
@@ -555,6 +598,11 @@
       padding: 26px;
       box-shadow: 0 32px 70px rgba(0, 0, 0, 0.45);
       position: relative;
+      transform: translateY(14px) scale(0.96);
+      transition: transform .3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .code-modal {
+      transform: translateY(0) scale(1);
     }
     .modal-head {
       display: flex;
@@ -670,16 +718,17 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      transition: transform .32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .32s cubic-bezier(0.22, 1, 0.36, 1), border-color .22s ease, background .22s ease;
+      will-change: transform;
     }
     .card:hover {
-      transform: translateY(-3px);
-      border-color: #cbd5e1;
-      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.06);
+      transform: translateY(-4px);
+      border-color: #c7d2fe;
+      box-shadow: 0 20px 40px rgba(79, 70, 229, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
       background: #fff;
     }
     .card-top {
@@ -1089,9 +1138,7 @@
       <div class="hero-left">
         <div class="hero-copy-block">
           <p>
-            At <strong>JiStudio</strong>, we engineer ultra-lightweight, zero-proxy commerce scrapers,
-            structured JSON APIs, and bespoke high-volume data pipelines. Run our <strong>25+ public
-            Apify actors</strong> at 256 MB RAM with $0 start fee — or commission a dedicated private API built to your exact schema.
+            <strong>25+ zero-proxy market data APIs</strong> running at 256 MB RAM with $0 start fee — or a dedicated private pipeline built to your exact JSON schema.
           </p>
           <div class="hero-actions">
             <a class="btn-pill" href="#custom">
@@ -1149,7 +1196,7 @@
         <h2 class="section-title">Ready-to-Run Market Intelligence APIs</h2>
       </div>
       <p class="section-desc">
-        Every actor runs without browser overhead or mandatory proxies, exports JSON/CSV/Excel, and pairs with MIT-licensed Python/Node SDKs &amp; n8n workflows.
+        No headless browsers, no mandatory proxies. Click <code>&lt;/&gt; Code</code> on any API for instant cURL, Python, Node or MCP snippets.
       </p>
     </div>
 
@@ -1175,7 +1222,7 @@
             <span class="price-pill">$2.00→$1.30 / 1K</span>
           </div>
           <h3>Vinted Marketplace Scraper</h3>
-          <p>EU, UK, US &amp; AU catalog search, buyer protection <code>serviceFee</code> &amp; exact <code>totalPrice</code>, HD photos, seller wardrobes &amp; brand directories in 2–4s.</p>
+          <p>18+ EU/UK/US/AU markets — exact <code>totalPrice</code>, buyer fees, HD photos &amp; seller wardrobes in 2–4s.</p>
         </div>
         <div class="card-links">
           <a class="primary" href="https://apify.com/jistudio/vinted-scraper" target="_blank" rel="noopener">Run on Apify ↗</a>
@@ -1191,7 +1238,7 @@
             <span class="price-pill">$1.50→$0.975 / 1K</span>
           </div>
           <h3>Tokopedia Indonesia Scraper</h3>
-          <p>HTTP/2 GraphQL + Apollo PDP: IDR pricing, parsed <code>"rb+"</code> sold counts, classic &amp; 64-bit Official Store IDs, SKU variants &amp; privacy-masked reviews.</p>
+          <p>IDR pricing, parsed <code>"rb+"</code> sold counts, 64-bit Official Stores, SKU variants &amp; masked reviews.</p>
         </div>
         <div class="card-links">
           <a class="primary" href="https://apify.com/jistudio/tokopedia-scraper" target="_blank" rel="noopener">Run on Apify ↗</a>
@@ -1207,7 +1254,7 @@
             <span class="price-pill">$0.95→$0.65 / 1K</span>
           </div>
           <h3>Shopee Global Scraper &amp; MCP</h3>
-          <p>Exact unrounded <code>historical_sold</code>, true discount math, multi-image HD galleries, shop profiles, Live bags &amp; affiliate analytics across 8 markets.</p>
+          <p>Unrounded <code>historical_sold</code>, true discount math, HD galleries &amp; shop profiles across 8 markets.</p>
         </div>
         <div class="card-links">
           <a class="primary" href="https://apify.com/jistudio/shopee-scraper" target="_blank" rel="noopener">Run on Apify ↗</a>
@@ -1223,7 +1270,7 @@
             <span class="price-pill">$1.80→$1.20 / 1K</span>
           </div>
           <h3>TikTok &amp; TikTok Shop Scraper</h3>
-          <p>SEA, US &amp; UK shop cart product anchors, resolved shop names, viral keywords, Whisper transcripts, and clean HD MP4 metadata with MCP support.</p>
+          <p>Video cart product anchors, resolved <code>shop_name</code>, viral trends &amp; HD metadata across 22+ markets.</p>
         </div>
         <div class="card-links">
           <a class="primary" href="https://apify.com/jistudio/tiktok-shop-scraper" target="_blank" rel="noopener">Run on Apify ↗</a>
@@ -1239,7 +1286,7 @@
             <span class="price-pill">$0.95–$2.00 / 1K</span>
           </div>
           <h3>1688 Wholesale &amp; Goofish (闲鱼)</h3>
-          <p>Bilingual EN/中文 factory MOQ &amp; wholesale tiers on 1688 plus fresh Goofish resale pools with <code>wantCount</code>, seller credit levels &amp; good-rate metrics.</p>
+          <p>Factory MOQ tiers &amp; reverse-image sourcing on 1688 plus Goofish resale pools with <code>wantCount</code>.</p>
         </div>
         <div class="card-links">
           <a class="primary" href="https://apify.com/jistudio/1688-wholesale-scraper" target="_blank" rel="noopener">1688 ↗</a>
@@ -1255,7 +1302,7 @@
             <span class="price-pill">$0.75 / 1K SKUs</span>
           </div>
           <h3>Shopify Store Spy &amp; Apps Detector</h3>
-          <p>Extract full Shopify catalogs, SKU variants, bestseller rankings, storefront themes, and detect 50+ installed Shopify marketing &amp; ops apps.</p>
+          <p>Full Shopify SKU catalogs, bestsellers, themes &amp; 50+ detected marketing/ops apps.</p>
         </div>
         <div class="card-links">
           <a class="primary" href="https://apify.com/jistudio/shopify-store-products-spy" target="_blank" rel="noopener">Run on Apify ↗</a>
@@ -1271,7 +1318,7 @@
             <span class="price-pill">$1.20–$1.50 / 1K</span>
           </div>
           <h3>Airbnb Stays &amp; Skyscanner Flights</h3>
-          <p>Zero-browser Airbnb pricing &amp; 48-field room details paired with live multi-airline Skyscanner fare search, calendar prices &amp; route alerts.</p>
+          <p>48-field Airbnb room pricing paired with live multi-airline Skyscanner fare calendars.</p>
         </div>
         <div class="card-links">
           <a class="primary" href="https://apify.com/jistudio/airbnb-listings-prices-scraper" target="_blank" rel="noopener">Airbnb ↗</a>
@@ -1287,7 +1334,7 @@
             <span class="price-pill">$0.35–$1.50 / 1K</span>
           </div>
           <h3>YouTube Heatmap MCP &amp; X / Solana</h3>
-          <p>Multi-language YouTube transcripts, <code>.SRT</code> captions &amp; Top-5 Most-Replayed peaks alongside zero-cookie Twitter (X) &amp; Solana/Base token analytics.</p>
+          <p>YouTube <code>.SRT</code> transcripts &amp; Top-5 Most-Replayed peaks plus zero-cookie X &amp; Solana signals.</p>
         </div>
         <div class="card-links">
           <a class="primary" href="https://apify.com/jistudio/youtube-transcript-scraper" target="_blank" rel="noopener">YouTube ↗</a>
@@ -1303,7 +1350,7 @@
             <span class="price-pill">$0.12–$25 / 1K</span>
           </div>
           <h3>B2B Intent, App ASO, Gov &amp; Biotech</h3>
-          <p>App Store &amp; Google Play reviews ($0.12/1K), SEC Form D &amp; YC 6,400+ startups, SAM.gov &amp; EU Tenders, ClinicalTrials/OpenFDA, Redfin &amp; Off-Market Permits.</p>
+          <p>App Store/Play reviews ($0.12/1K), SEC Form D, YC startups, SAM.gov/EU tenders &amp; ClinicalTrials.</p>
         </div>
         <div class="card-links">
           <a class="primary" href="https://apify.com/jistudio" target="_blank" rel="noopener">All 25 Actors ↗</a>
@@ -1523,21 +1570,21 @@
     <div class="eyebrow">Common Questions</div>
     <h3 style="font-size:1.45rem; font-weight:900; letter-spacing:-0.03em; margin-bottom:18px;">Frequently Asked Questions</h3>
     <div class="faq-list">
-      <details class="faq-item" open>
-        <summary>Why do JiStudio actors run in 256 MB RAM with no proxies?</summary>
-        <p>Instead of booting 2–4 GB headless Chromium browsers, our engines parse structured public HTTP/GraphQL responses directly. That cuts container RAM to ~50–80 MB, lowers latency to 2–6s, and eliminates mandatory residential proxy fees.</p>
-      </details>
-      <details class="faq-item" open>
-        <summary>When should I switch from Pay-Per-Event to a Flat-Rate plan?</summary>
-        <p>Under ~500K items/month, Pay-Per-Event on Apify ($0 start fee) is usually cheapest. Above 500K–50M+ items/month, a dedicated flat-rate endpoint (from $199/mo) cuts unit cost by 40–70%. Try our <a href="pricing/" style="color:var(--accent); font-weight:700; text-decoration:underline;">Pricing Calculator</a>.</p>
+      <details class="faq-item">
+        <summary>Why 256 MB RAM with no proxies?</summary>
+        <p>We parse structured public HTTP/GraphQL directly instead of booting 2–4 GB Chrome browsers — cutting RAM to ~50–80 MB, latency to 2–6s, and proxy cost to $0.</p>
       </details>
       <details class="faq-item">
-        <summary>How fast can you build a custom scraper for a regional site?</summary>
-        <p>Most bespoke public-data connectors ship in 3–7 business days (from $299 one-time), complete with Cloud QA verification, your exact JSON schema, and optional self-hosted deployment inside your own AWS or Cloudflare account.</p>
+        <summary>Pay-Per-Event vs. Flat-Rate plan?</summary>
+        <p>Under 500K items/mo, Pay-Per-Event ($0 start) is cheapest. Above 500K–50M+/mo, Flat-Rate (from $199/mo) saves 40–70% — test it in our <a href="pricing/" style="color:var(--accent); font-weight:700; text-decoration:underline;">Calculator</a>.</p>
       </details>
       <details class="faq-item">
-        <summary>Are your APIs GDPR/CCPA safe and NDA-friendly?</summary>
-        <p>Yes. All actors operate strictly on publicly accessible endpoints with automated PII minimization (e.g. masked reviewer names and email/phone scrubbing). Mutual NDA and zero third-party data retention are standard — see our <a href="legal/" style="color:var(--accent); font-weight:700; text-decoration:underline;">Compliance Policy</a>.</p>
+        <summary>How fast for a custom scraper?</summary>
+        <p>3–7 business days (from $299 one-time), verified on Cloud QA to your exact JSON contract, with optional self-hosting on your own AWS/Cloudflare.</p>
+      </details>
+      <details class="faq-item">
+        <summary>GDPR/CCPA safe &amp; NDA-friendly?</summary>
+        <p>Yes — public-data scope only with automated PII minimization and mutual NDA. Read our <a href="legal/" style="color:var(--accent); font-weight:700; text-decoration:underline;">Compliance Policy</a>.</p>
       </details>
     </div>
   </section>
@@ -1897,6 +1944,45 @@
         setTimeout(() => { document.getElementById("copyLlmsBtn").textContent = "Copy URL"; }, 1800);
       } catch {}
     });
+
+    // Sticky glass header shadow on scroll
+    const topbarWrap = document.querySelector(".topbar-wrap");
+    window.addEventListener("scroll", () => {
+      if (topbarWrap) topbarWrap.classList.toggle("scrolled", window.scrollY > 12);
+    }, { passive: true });
+
+    // Silky staggered scroll-reveal
+    const revealEls = document.querySelectorAll(".metric, #apiGrid .card, .qs-box, .enterprise-band, .eco-card, .uc-card, .faq-item");
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      revealEls.forEach((el, i) => {
+        el.classList.add("reveal");
+        el.style.transitionDelay = `${(i % 4) * 55}ms`;
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+      revealEls.forEach((el) => io.observe(el));
+    }
+
+    // Subtle mouse-follow parallax on hero iridescent orb
+    const heroArt = document.querySelector(".hero-art");
+    const orbGlint = document.querySelector(".orb-glint");
+    if (heroArt && orbGlint && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      heroArt.addEventListener("mousemove", (e) => {
+        const r = heroArt.getBoundingClientRect();
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 18;
+        const dy = ((e.clientY - r.top) / r.height - 0.5) * 18;
+        orbGlint.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(-28deg)`;
+      });
+      heroArt.addEventListener("mouseleave", () => {
+        orbGlint.style.transform = "rotate(-28deg)";
+      });
+    }
   </script>
 </body>
 </html>

@@ -139,12 +139,13 @@ code {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+  transition: transform .32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .32s cubic-bezier(0.22, 1, 0.36, 1), border-color .24s ease, background .24s ease;
+  will-change: transform;
 }
 .card:hover {
-  transform: translateY(-2px);
-  border-color: #cbd5e1;
-  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.06);
+  transform: translateY(-4px);
+  border-color: #c7d2fe;
+  box-shadow: 0 20px 40px rgba(79, 70, 229, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
   background: #fff;
 }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }

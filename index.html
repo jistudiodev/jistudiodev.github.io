@@ -21,6 +21,7 @@
     "@type": "Organization",
     "name": "JiStudio",
     "url": "https://jistudiodev.github.io",
+    "email": "johnowenst1@gmail.com",
     "description": "Data engineering studio building zero-proxy commerce scrapers, custom high-volume APIs, MCP servers, and automation templates.",
     "sameAs": [
       "https://github.com/jistudiodev",
@@ -1018,6 +1019,9 @@
           </div>
         </div>
 
+        <p style="font-size:0.86rem; color:#cbd5e1; margin-bottom:10px;">
+          Direct studio contact: <a href="mailto:johnowenst1@gmail.com" style="color:#a78bfa; font-weight:700; text-decoration:underline;">johnowenst1@gmail.com</a>
+        </p>
         <p style="font-size:0.82rem; color:#64748b;">
           Strict public-data scope: all custom projects operate strictly on publicly visible endpoints with PII minimization and compliance hygiene.
         </p>
@@ -1026,7 +1030,7 @@
       <!-- Interactive Custom Inquiry Composer (Zero Backend, Works 100% on GitHub Pages) -->
       <div class="brief-card">
         <h3>Scope Your Custom API or Volume Plan</h3>
-        <p class="sub">Fill in 30 seconds — generates a structured brief you can submit directly via GitHub Inquiry or copy to send anywhere.</p>
+        <p class="sub">Fill in 30 seconds — pre-fills an email straight to <strong>johnowenst1@gmail.com</strong> or opens a structured GitHub inquiry.</p>
 
         <div class="field">
           <label for="reqType">Engagement Type</label>
@@ -1054,15 +1058,15 @@
         </div>
 
         <div class="brief-actions">
-          <button type="button" class="btn-white" id="openGhIssue">
-            Submit Project Brief ↗
+          <button type="button" class="btn-white" id="sendEmailBtn">
+            Email Inquiry ↗
+          </button>
+          <button type="button" class="btn-dark-out" id="openGhIssue">
+            GitHub Issue
           </button>
           <button type="button" class="btn-dark-out" id="copyBriefBtn">
             Copy Brief
           </button>
-          <a class="btn-dark-out" href="https://apify.com/jistudio" target="_blank" rel="noopener">
-            Apify Profile
-          </a>
         </div>
         <div class="copy-toast" id="copyToast" aria-live="polite"></div>
       </div>
@@ -1117,7 +1121,7 @@
   </section>
 
   <footer>
-    <span>© 2026 JiStudio — Independent Public-Data Engineering Studio · MIT-licensed SDKs &amp; Templates</span>
+    <span>© 2026 JiStudio — Independent Public-Data Engineering Studio · <a href="mailto:johnowenst1@gmail.com">johnowenst1@gmail.com</a></span>
     <span>
       <a href="https://apify.com/jistudio" target="_blank" rel="noopener">Apify Store</a> ·
       <a href="https://github.com/jistudiodev" target="_blank" rel="noopener">GitHub</a> ·
@@ -1155,6 +1159,14 @@
         `- **Requirements**: ${notes}`,
       ].join("\n");
     }
+
+    document.getElementById("sendEmailBtn").addEventListener("click", () => {
+      const type = document.getElementById("reqType").value;
+      const target = document.getElementById("reqTarget").value.trim() || "Custom API";
+      const subject = encodeURIComponent(`[JiStudio Inquiry] ${type.split("(")[0].trim()} — ${target}`);
+      const body = encodeURIComponent(buildBriefText());
+      window.location.href = `mailto:johnowenst1@gmail.com?subject=${subject}&body=${body}`;
+    });
 
     document.getElementById("openGhIssue").addEventListener("click", () => {
       const type = document.getElementById("reqType").value;

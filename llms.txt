@@ -3,6 +3,7 @@
 > Hub: https://jistudiodev.github.io
 > Apify Store: https://apify.com/jistudio
 > GitHub: https://github.com/jistudiodev
+> Custom API / High-Volume Contact: johnowenst1@gmail.com
 
 ## Core Flagship Zero-Proxy Apify Actors ($0 start fee, 256 MB RAM)
 - Vinted Marketplace Scraper (`jistudio/vinted-scraper`): https://apify.com/jistudio/vinted-scraper — 18+ EU/UK/US/AU domains, buyer protection fees, seller wardrobes, brand search ($2.00->1.30/1K). SDK: https://github.com/jistudiodev/vinted-scraper-api

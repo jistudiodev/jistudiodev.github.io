@@ -1006,15 +1006,15 @@
 
         <div class="ent-list">
           <div class="ent-item">
-            <strong>1. High-Volume Flat-Rate &amp; Dedicated Endpoints</strong>
+            <strong>1. High-Volume Flat-Rate &amp; Dedicated Endpoints <span style="color:#a78bfa; font-weight:700;">· From $199/mo</span></strong>
             <span>Predictable monthly pricing (40–70% lower unit cost at scale), dedicated Cloudflare Workers or private Apify Actors, custom concurrency &amp; webhook streaming.</span>
           </div>
           <div class="ent-item">
-            <strong>2. Custom Scraper &amp; Protocol Builds (3–7 Days)</strong>
+            <strong>2. Custom Scraper &amp; Protocol Builds (3–7 Days) <span style="color:#a78bfa; font-weight:700;">· From $299 one-time</span></strong>
             <span>Need a niche marketplace, custom GraphQL schema, multi-country catalog sync, or brand price-protection feed not listed on the Store? We build and verify to your exact JSON contract.</span>
           </div>
           <div class="ent-item">
-            <strong>3. Self-Hosted Source Kit &amp; Private MCP / n8n Pipelines</strong>
+            <strong>3. Self-Hosted Source Kit &amp; Private MCP / n8n Pipelines <span style="color:#a78bfa; font-weight:700;">· From $99–$499</span></strong>
             <span>Deploy inside your own AWS/GCP/Cloudflare account with zero third-party data retention, custom Claude/Cursor MCP tools, or production n8n orchestration.</span>
           </div>
         </div>
@@ -1050,6 +1050,20 @@
         <div class="field">
           <label for="reqVol">Estimated Monthly Volume &amp; Delivery Format</label>
           <input id="reqVol" type="text" placeholder="e.g. 2M listings/month via REST API / Webhook / Parquet" />
+        </div>
+
+        <div class="field">
+          <label for="reqBudget">Your Target Budget / Price Offer (USD)</label>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <select id="reqBudget">
+              <option value="$100 – $300 (Starter / Source Kit)">$100 – $300 (Starter / Source Kit)</option>
+              <option value="$300 – $800 (Custom API Build)" selected>$300 – $800 (Custom API Build)</option>
+              <option value="$800 – $2,000 (Dedicated High-Volume)">$800 – $2,000 (Dedicated High-Volume)</option>
+              <option value="$2,000+ / Monthly Retainer">$2,000+ / Monthly Retainer</option>
+              <option value="Custom Offer">Custom Offer →</option>
+            </select>
+            <input id="reqCustomOffer" type="text" placeholder="Or type exact offer (e.g. $450/mo)" />
+          </div>
         </div>
 
         <div class="field">
@@ -1150,12 +1164,16 @@
       const type = document.getElementById("reqType").value;
       const target = document.getElementById("reqTarget").value.trim() || "(Specify target marketplace / actor)";
       const vol = document.getElementById("reqVol").value.trim() || "(Specify monthly volume & format)";
+      const budgetPreset = document.getElementById("reqBudget").value;
+      const customOffer = document.getElementById("reqCustomOffer").value.trim();
+      const budget = customOffer ? `${customOffer} (Tier: ${budgetPreset})` : budgetPreset;
       const notes = document.getElementById("reqNotes").value.trim() || "(Additional schema, markets, or SLA requirements)";
       return [
         "### JiStudio Custom API / High-Volume Inquiry",
         `- **Type**: ${type}`,
         `- **Target Platform(s)**: ${target}`,
         `- **Monthly Volume & Format**: ${vol}`,
+        `- **Proposed Budget / Offer**: ${budget}`,
         `- **Requirements**: ${notes}`,
       ].join("\n");
     }

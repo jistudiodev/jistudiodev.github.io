@@ -34,19 +34,6 @@
       "https://www.kaggle.com/jistudio"
     ]
   }
-    // Live Apify Store Telemetry (CORS *, zero token needed, graceful static fallback)
-    fetch("https://api.apify.com/v2/store?username=jistudio&limit=100")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        const items = (d?.data?.items || []).filter((x) => x.username === "jistudio");
-        if (!items.length) return;
-        const totalRuns = items.reduce((acc, x) => acc + (x?.stats?.totalRuns || 0), 0);
-        const runsEl = document.getElementById("liveRunsMetric");
-        const actsEl = document.getElementById("liveActorsMetric");
-        if (runsEl && totalRuns > 1900) runsEl.textContent = totalRuns.toLocaleString() + "+";
-        if (actsEl && items.length >= 25) actsEl.textContent = items.length + "+";
-      })
-      .catch(() => {});
   </script>
   <style>
     :root {

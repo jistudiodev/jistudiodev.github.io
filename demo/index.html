@@ -34,7 +34,25 @@
     .v-btn { padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .v-btn.active { background: var(--accent-soft); color: var(--accent); border-color: #c7d2fe; }
 
-    .tbl-wrap { overflow-x: auto; max-height: 520px; overflow-y: auto; }
+    .tbl-wrap { display: none; overflow-x: auto; max-height: 560px; overflow-y: auto; }
+    .cards-wrap { padding: 20px 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-height: 600px; overflow-y: auto; background: #fafbfc; }
+    .p-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: transform .25s cubic-bezier(0.22,1,0.36,1), box-shadow .25s ease, border-color .2s ease; }
+    .p-card:hover { transform: translateY(-3px); border-color: #c7d2fe; box-shadow: 0 14px 28px rgba(79,70,229,0.08); }
+    .p-img-box { width: 100%; aspect-ratio: 4/3; background: linear-gradient(135deg, #f1f5f9, #e2e8f0); position: relative; overflow: hidden; display: grid; place-items: center; }
+    .p-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .p-img-fallback { font-weight: 800; font-size: 0.78rem; color: #64748b; letter-spacing: 0.04em; text-transform: uppercase; }
+    .p-mkt-badge { position: absolute; top: 8px; left: 8px; background: rgba(10,10,16,0.75); color: #fff; font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; backdrop-filter: blur(6px); }
+    .p-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .p-title { font-size: 0.84rem; font-weight: 700; color: var(--ink); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .p-brand { font-size: 0.75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p-meta { margin-top: auto; padding-top: 8px; border-top: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .p-price { font-family: "JetBrains Mono", monospace; font-size: 0.82rem; font-weight: 800; color: var(--ink); }
+    .mini-thumb { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; background: #f1f5f9; flex-shrink: 0; border: 1px solid var(--line); }
+    .td-prod-cell { display: flex; align-items: center; gap: 10px; }
+    .v-btn.accent-pill { background: var(--accent-soft); color: var(--accent); border-color: #c7d2fe; }
+    .v-btn.accent-pill:hover { background: var(--accent); color: #fff; }
+    @media (max-width: 1040px) { .cards-wrap { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .cards-wrap { grid-template-columns: 1fr; } }
     table.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     table.data-tbl th { position: sticky; top: 0; background: #fafbfc; z-index: 2; text-align: left; padding: 12px 16px; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); border-bottom: 1px solid var(--line); }
     table.data-tbl td { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
@@ -115,12 +133,16 @@
           <option value="sold_desc">Highest Sold / Views</option>
         </select>
         <div class="view-tabs">
-          <button type="button" class="v-btn active" id="viewTableBtn">Table</button>
-          <button type="button" class="v-btn" id="viewJsonBtn">Raw JSON</button>
+          <button type="button" class="v-btn active" id="viewCardsBtn">Cards</button>
+          <button type="button" class="v-btn" id="viewTableBtn">Table</button>
+          <button type="button" class="v-btn" id="viewJsonBtn">JSON</button>
+          <button type="button" class="v-btn accent-pill" id="copyN8nBtn" title="Copy ready-to-paste n8n HTTP Request node JSON">Copy n8n</button>
+          <button type="button" class="v-btn accent-pill" id="copyCurlBtn" title="Copy ready-to-run cURL command">Copy cURL</button>
           <button type="button" class="v-btn" id="dlCsvBtn">↓ CSV</button>
-          <button type="button" class="v-btn" id="dlJsonBtn">↓ JSON</button>
         </div>
       </div>
+
+      <div class="cards-wrap" id="cardsWrap"></div>
 
       <div class="tbl-wrap" id="tableWrap">
         <table class="data-tbl">
@@ -257,12 +279,36 @@
       document.getElementById("rowCount").textContent = `${liveOverride ? "Live Apify Cloud Run: " : "Real Sample Dataset: "}Showing ${rows.length} records`;
 
       const tbody = document.getElementById("tableBody");
+      const cardsWrap = document.getElementById("cardsWrap");
       if (!rows.length) {
         tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:32px; color:var(--muted);">No matching records. Try clearing the search filter.</td></tr>`;
+        cardsWrap.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--muted);">No matching records. Try clearing the search filter.</div>`;
       } else {
+        cardsWrap.innerHTML = rows.map((r, i) => `
+          <article class="p-card">
+            <div class="p-img-box">
+              ${r.thumb ? `<img src="${esc(r.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><span class="p-img-fallback" style="display:none;">${esc(currentMkt.toUpperCase())}</span>` : `<span class="p-img-fallback">${esc(currentMkt.toUpperCase())} · JSON</span>`}
+              <span class="p-mkt-badge">${esc(r.market)}</span>
+            </div>
+            <div class="p-body">
+              <div class="p-title">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}</div>
+              <div class="p-brand">${esc(r.brand)} · ${esc(m.metric)}: ${esc(r.metric)}</div>
+              <div class="p-meta">
+                <span class="p-price">${esc(formatPrice(r))}</span>
+                <button type="button" class="inspect-btn" data-idx="${i}">JSON</button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+
         tbody.innerHTML = rows.map((r, i) => `
           <tr>
-            <td class="td-title">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="text-decoration:underline; text-underline-offset:3px;">${esc(r.title)}</a>` : esc(r.title)}</td>
+            <td class="td-title">
+              <div class="td-prod-cell">
+                ${r.thumb ? `<img class="mini-thumb" src="${esc(r.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
+                <span>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="text-decoration:underline; text-underline-offset:3px;">${esc(r.title)}</a>` : esc(r.title)}</span>
+              </div>
+            </td>
             <td>${esc(r.brand)}</td>
             <td><span class="mkt-pill">${esc(r.market)}</span></td>
             <td class="td-mono">${esc(formatPrice(r))}</td>
@@ -270,7 +316,8 @@
             <td><button type="button" class="inspect-btn" data-idx="${i}">JSON</button></td>
           </tr>
         `).join("");
-        tbody.querySelectorAll(".inspect-btn").forEach(btn => {
+
+        document.querySelectorAll(".inspect-btn").forEach(btn => {
           btn.addEventListener("click", () => {
             const rec = currentRows[Number(btn.dataset.idx)];
             document.getElementById("rowModalPre").textContent = JSON.stringify(rec.raw || rec, null, 2);
@@ -292,17 +339,46 @@
     document.getElementById("searchBox").addEventListener("input", render);
     document.getElementById("sortSelect").addEventListener("change", render);
 
-    document.getElementById("viewTableBtn").addEventListener("click", () => {
-      document.getElementById("viewTableBtn").classList.add("active");
-      document.getElementById("viewJsonBtn").classList.remove("active");
-      document.getElementById("tableWrap").style.display = "block";
-      document.getElementById("jsonPane").style.display = "none";
+    function setView(mode) {
+      ["viewCardsBtn", "viewTableBtn", "viewJsonBtn"].forEach(id => document.getElementById(id).classList.remove("active"));
+      document.getElementById("cardsWrap").style.display = mode === "cards" ? "grid" : "none";
+      document.getElementById("tableWrap").style.display = mode === "table" ? "block" : "none";
+      document.getElementById("jsonPane").style.display = mode === "json" ? "block" : "none";
+      document.getElementById(mode === "cards" ? "viewCardsBtn" : mode === "table" ? "viewTableBtn" : "viewJsonBtn").classList.add("active");
+    }
+    document.getElementById("viewCardsBtn").addEventListener("click", () => setView("cards"));
+    document.getElementById("viewTableBtn").addEventListener("click", () => setView("table"));
+    document.getElementById("viewJsonBtn").addEventListener("click", () => setView("json"));
+
+    document.getElementById("copyCurlBtn").addEventListener("click", async () => {
+      const m = META[currentMkt];
+      const apiSlug = m.slug.replace("/", "~");
+      const cmd = `curl -X POST "https://api.apify.com/v2/acts/${apiSlug}/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&memory=256" -H "Content-Type: application/json" -d '${JSON.stringify(m.liveInput(""))}'`;
+      const btn = document.getElementById("copyCurlBtn");
+      try { await navigator.clipboard.writeText(cmd); btn.textContent = "Copied!"; setTimeout(() => btn.textContent = "Copy cURL", 1500); } catch {}
     });
-    document.getElementById("viewJsonBtn").addEventListener("click", () => {
-      document.getElementById("viewJsonBtn").classList.add("active");
-      document.getElementById("viewTableBtn").classList.remove("active");
-      document.getElementById("tableWrap").style.display = "none";
-      document.getElementById("jsonPane").style.display = "block";
+
+    document.getElementById("copyN8nBtn").addEventListener("click", async () => {
+      const m = META[currentMkt];
+      const apiSlug = m.slug.replace("/", "~");
+      const n8nNode = {
+        nodes: [{
+          name: `JiStudio ${currentMkt.toUpperCase()} Scraper`,
+          type: "n8n-nodes-base.httpRequest",
+          typeVersion: 4.2,
+          position: [260, 300],
+          parameters: {
+            method: "POST",
+            url: `https://api.apify.com/v2/acts/${apiSlug}/run-sync-get-dataset-items?token={{$env.APIFY_TOKEN}}&memory=256`,
+            sendBody: true,
+            specifyBody: "json",
+            jsonBody: JSON.stringify(m.liveInput(""), null, 2)
+          }
+        }],
+        connections: {}
+      };
+      const btn = document.getElementById("copyN8nBtn");
+      try { await navigator.clipboard.writeText(JSON.stringify(n8nNode, null, 2)); btn.textContent = "Copied n8n!"; setTimeout(() => btn.textContent = "Copy n8n", 1500); } catch {}
     });
 
     document.getElementById("modeSampleBtn").addEventListener("click", () => {
@@ -358,9 +434,6 @@
       a.download = name;
       a.click();
     }
-    document.getElementById("dlJsonBtn").addEventListener("click", () => {
-      downloadFile(`jistudio_${currentMkt}_sample.json`, JSON.stringify(currentRows.map(r => r.raw || r), null, 2), "application/json");
-    });
     document.getElementById("dlCsvBtn").addEventListener("click", () => {
       const headers = ["title", "brand", "market", "price", "currency", "metric", "url"];
       const csv = [headers.join(","), ...currentRows.map(r => headers.map(k => `"${String(r[k] ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");

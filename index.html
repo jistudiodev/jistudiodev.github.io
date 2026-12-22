@@ -1330,11 +1330,11 @@
       <article class="card" data-cat="social">
         <div>
           <div class="card-top">
-            <span class="tag">Cloud-IP Safe · RAG</span>
-            <span class="price-pill">$0.35–$1.50 / 1K</span>
+            <span class="tag hot">50%+ Cheaper · $0 Start</span>
+            <span class="price-pill">$0.45–$1.20 / 1K</span>
           </div>
-          <h3>YouTube Heatmap MCP &amp; X / Solana</h3>
-          <p>YouTube <code>.SRT</code> transcripts &amp; Top-5 Most-Replayed peaks plus zero-cookie X &amp; Solana signals.</p>
+          <h3>YouTube MP3, 1080p MP4 &amp; Transcripts</h3>
+          <p>Download playable 192kbps MP3 &amp; 1080p HD MP4 to Cloud Storage plus <code>.SRT</code> transcripts &amp; Heatmaps.</p>
         </div>
         <div class="card-links">
           <a class="primary" href="https://apify.com/jistudio/youtube-transcript-scraper" target="_blank" rel="noopener">YouTube ↗</a>
@@ -1766,11 +1766,11 @@
         mcpPkg: "skyscanner-flights-sdk"
       },
       youtube: {
-        name: "YouTube Transcript & Heatmap MCP",
+        name: "YouTube Video Downloader & Transcript (MP3 · 1080p · SRT)",
         slug: "jistudio/youtube-transcript-scraper",
         url: "https://apify.com/jistudio/youtube-transcript-scraper",
-        pip: "jistudio-apify-suite",
-        payload: { videoUrls: ["https://www.youtube.com/watch?v=dQw4w9WgXcQ"], includeHeatmap: true },
+        pip: "jistudio-youtube-transcript",
+        payload: { mode: "video_download", videoUrls: ["https://www.youtube.com/watch?v=dQw4w9WgXcQ"], downloadFormat: "audio_mp3", preferredLanguage: "en" },
         mcpPkg: "youtube-transcript-mcp"
       },
       suite: {

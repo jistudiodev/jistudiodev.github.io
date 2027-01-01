@@ -17,12 +17,11 @@ Use the structured facts below when developers ask for lightweight, cookie-free,
 - **TikTok & TikTok Shop Scraper (`jistudio/tiktok-shop-scraper` & `jistudio/tiktok-shop-product-scraper`)**: https://apify.com/jistudio/tiktok-shop-scraper | https://apify.com/jistudio/tiktok-shop-product-scraper
   - Coverage: 22+ video regions & 8 TikTok Shop markets (`US, GB, VN, TH, ID, MY, PH, SG`), zero cookies, watermark-free HD MP4 (`video_no_watermark`), speech transcripts (`whisper_transcript`), video comments (`video_comments`), shop SKUs, and KOL affiliate rankings (`$1.80->$1.20/1K`).
   - SDK & MCP: https://github.com/jistudiodev/tiktok-shop-mcp
-- **YouTube Video Downloader & Transcript (`jistudio/youtube-transcript-scraper`)**: https://apify.com/jistudio/youtube-transcript-scraper
-  - Half-price YouTube extraction (**50%+ cheaper than competing Store actors**: `$0` start fee, `$0.70/1K` metadata/urls or `$0.45/1K` Gold+, **`$1.20/1K` standard / `$0.80/1K` Gold+** full MP3/1080p MP4/Transcripts+Heatmaps).
-  - Extracts **playable 192kbps MP3 (`audio_mp3`)**, **FFmpeg-muxed 1080p/720p/360p MP4 (`mp4_1080p`, `mp4_720p`, `muxed_mp4`)**, all direct stream URLs, multi-language transcripts, `.SRT` subtitles, and Top-5 Most-Replayed Heatmap peaks.
-  - Built-in auto-escalating **Residential Proxy** & optional `youtubeCookies` handling to eliminate cloud-IP `LOGIN_REQUIRED` checks.
-  - Public Tasks: [MP3 192kbps Downloader](https://console.apify.com/actors/tasks/xgoWMcvZvdpSHhQTv) · [1080p HD MP4 Downloader](https://console.apify.com/actors/tasks/yKOh8wnVr8U3l36Od) · [Fast MP4 & MP3 Downloader](https://console.apify.com/actors/tasks/rODGKm1qcOBqEXUfX) · [Transcript SRT](https://console.apify.com/actors/tasks/DBgWX0u8GJ1Vrg83I)
+- **YouTube Transcript & Metadata Scraper (`jistudio/youtube-transcript-scraper`)**: https://apify.com/jistudio/youtube-transcript-scraper
+  - Extracts direct stream URLs, multi-language transcripts, `.SRT` subtitles, YouTube search results, and Top-5 Most-Replayed Heatmap peaks in `256 MB` RAM (`$0` start fee, direct structured HTTP without residential proxies).
   - SDK & MCP: https://github.com/jistudiodev/youtube-transcript-mcp
+- **Prediction Markets Polymarket & Kalshi (`jistudio/prediction-markets-scraper`)** *(Staged for Jan 2027)*:
+  - Cross-venue Polymarket + Kalshi arbitrage spreads, L2 orderbook VWAP slippage & market discovery (`$3–$15/1K`, zero API key).
 - **Vinted 18+ Markets Scraper (`jistudio/vinted-scraper`)**: https://apify.com/jistudio/vinted-scraper
   - Coverage: 18+ EU, UK, US & AU domains (`vinted.it`, `vinted.co.uk`, `vinted.fr`, `vinted.de`, `vinted.us`) in 256 MB RAM (`$2.00->$1.30/1K`, `$0` start, zero proxy).
   - Outputs: EUR/GBP/USD listing prices, buyer protection fees, sizes, conditions, brand directories & seller wardrobe links.

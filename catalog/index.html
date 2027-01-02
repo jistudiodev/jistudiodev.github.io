@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>API Catalog (25+ Live Actors) — JiStudio</title>
-  <meta name="description" content="Browse all 25+ zero-proxy, 256 MB RAM public data APIs by JiStudio across E-Commerce, Resale, Social, China Sourcing, Travel, B2B Intent, Government Tenders & Biotech." />
+  <title>API Catalog (27 Live Actors) — JiStudio</title>
+  <meta name="description" content="Browse all 27 zero-proxy, 256 MB RAM public data APIs by JiStudio across E-Commerce, Resale, Prediction Markets, Travel, Real Estate, B2B Intent & Biotech." />
   <link rel="canonical" href="https://jistudiodev.github.io/catalog/" />
   <link rel="icon" type="image/png" href="../favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,7 +55,7 @@
   </div>
 
   <section class="page-hero">
-    <div class="eyebrow">Production Fleet · 25 Public Actors</div>
+    <div class="eyebrow">Production Fleet · 27 Public Actors</div>
     <h1 class="page-title">Complete Zero-Proxy API Catalog</h1>
     <p class="page-lead">
       Every actor below is live on Apify Cloud, verified at <strong>256 MB RAM</strong> with <strong>$0 start fee</strong>, and requires zero headless browsers or mandatory proxies. Click <code>&lt;/&gt; Code &amp; JSON</code> on any card to inspect live code &amp; schema output.
@@ -65,7 +65,7 @@
   <main class="wrap">
     <div class="controls">
       <div class="filter-row" id="catTabs">
-        <button class="f-btn active" data-cat="all">All (25)</button>
+        <button class="f-btn active" data-cat="all">All (27)</button>
         <button class="f-btn" data-cat="ecommerce">E-Commerce &amp; Resale</button>
         <button class="f-btn" data-cat="social">Social &amp; Video</button>
         <button class="f-btn" data-cat="sourcing">China Sourcing</button>
@@ -115,12 +115,12 @@
             <span>JiStudio<span class="sub">Data &amp; API Engineering</span></span>
           </a>
           <p>Independent public-data infrastructure studio building 256 MB zero-proxy cloud scrapers, custom high-volume APIs, and MCP servers.</p>
-          <span class="status-badge">25/25 Actors Operational</span>
+          <span class="status-badge">27/27 Actors Operational</span>
         </div>
         <div class="footer-col">
           <h4>Products</h4>
           <ul>
-            <li><a href="./">All 25 Live APIs</a></li>
+            <li><a href="./">All 27 Live APIs</a></li>
             <li><a href="../vinted-scraper/">Vinted Scraper Docs</a></li>
             <li><a href="../tokopedia-scraper/">Tokopedia Scraper Docs</a></li>
             <li><a href="../pricing/">Pricing &amp; Calculator</a></li>
@@ -161,6 +161,7 @@
       { cat: "ecommerce", badge: "Global DTC", cls: "", price: "$0.75/1K SKUs", name: "Shopify Store Spy & Apps Detector", slug: "jistudio/shopify-store-products-spy", desc: "Full Shopify product catalogs, variant matrices, bestseller order, theme info & 50+ installed marketing/ops apps.", input: { storeUrl: "https://allbirds.com", maxItems: 50 }, sample: { store: "allbirds.com", title: "Wool Runner", variants: 14, price: 98.0, installedApps: ["Klaviyo", "Yotpo", "Gorgias"] } },
       { cat: "ecommerce", badge: "6 SEA Markets", cls: "", price: "$1.50→$1.00/1K", name: "Lazada SEA Scraper", slug: "jistudio/lazada-scraper", desc: "Lazada SG, MY, VN, TH, ID & PH product search, LazMall filters, price ranges & structured ratings.", input: { country: "sg", keyword: "mechanical keyboard", maxItems: 20 }, sample: { itemId: "281940112", name: "Keychron K2 Pro", price: 139.0, lazMall: true, rating: 4.9, country: "sg" } },
       { cat: "ecommerce", badge: "Global", cls: "", price: "$1.80→$1.25/1K", name: "AliExpress Global Scraper", slug: "jistudio/aliexpress-scraper", desc: "Global AliExpress Choice & standard catalog extraction, shipping estimates, order counts & multi-currency pricing.", input: { keyword: "usb c hub", maxItems: 20 }, sample: { productId: "1005006123", title: "8-in-1 USB-C Hub 100W PD", priceUsd: 14.9, orders: 5200, rating: 4.8 } },
+      { cat: "ecommerce", badge: "US Beauty & Reviews", cls: "vinted", price: "$2.00→$1.30/1K", name: "Sephora US Products & Reviews API", slug: "jistudio/sephora-beauty-products-scraper", desc: "Zero-proxy US Sephora catalog search, SKU pricing, brand rankings & verified shopper reviews in 256 MB RAM.", input: { mode: "search", keyword: "retinol", maxItems: 20 }, sample: { productId: "P456912", brand: "The Ordinary", name: "Retinol 0.5% in Squalane", priceUsd: 8.9, rating: 4.4 } },
 
       { cat: "social", badge: "22+ Countries", cls: "hot", price: "$1.80→$1.20/1K", name: "TikTok & TikTok Shop Scraper", slug: "jistudio/tiktok-shop-scraper", desc: "US, UK, ID, VN & SEA video cart product anchors, resolved shop_name, creator hero products & clean HD metadata.", input: { mode: "search", country: "US", keyword: "skincare", maxItems: 20 }, sample: { video_id: "7597662476099915063", product_id: "1729953066403139590", shop_name: "Utopia Bedding", cart_products_count: 5, region: "US" } },
       { cat: "social", badge: "Whisper / Captions", cls: "", price: "$1.20→$0.80/1K", name: "TikTok Transcript Scraper", slug: "jistudio/tiktok-transcript-scraper", desc: "Extract clean spoken transcripts, captions, and timed segments from TikTok videos for AI & content analysis.", input: { urls: ["https://www.tiktok.com/@tiktok/video/7106594312292453675"] }, sample: { video_id: "7106594312292453675", language: "en", duration_sec: 34, transcript: "Welcome to..." } },
@@ -180,6 +181,7 @@
       { cat: "b2b", badge: "AU & NZ Jobs", cls: "", price: "$1.50→$0.975/1K", name: "SEEK Australia & NZ Jobs Scraper", slug: "jistudio/seek-au-nz-jobs-scraper", desc: "50 enriched job fields including salary bands, work arrangement, employer metadata & hiring signals.", input: { keyword: "data engineer", location: "Sydney", maxItems: 25 }, sample: { jobId: "79182311", title: "Senior Data Engineer", salary: "$150k - $175k", location: "Sydney NSW", workType: "Hybrid" } },
       { cat: "b2b", badge: "High-Ticket B2B", cls: "", price: "$25→$16.25/1K", name: "B2B Buying Intent & Tech Stack", slug: "jistudio/b2b-buying-intent-scraper", desc: "Multi-ATS hiring velocity (Greenhouse/Lever/Ashby) + live DNS/SaaS/llms.txt tech-stack enrichment.", input: { domains: ["stripe.com", "linear.app"] }, sample: { domain: "linear.app", openRoles: 18, ats: "Ashby", hasLlmsTxt: true, intentScore: 91 } },
       { cat: "b2b", badge: "VC & Startups", cls: "", price: "$3.00–$5.00/1K", name: "SEC Form D & YC 6,400+ Startups", slug: "jistudio/sec-form-d-yc-startup-funding", desc: "Official SEC EDGAR Form D funding filings paired with 6,400+ Y Combinator companies & founder signals.", input: { mode: "yc_directory", batch: "W25", maxItems: 25 }, sample: { company: "Example AI", batch: "W25", secFormDUsd: 2500000, teamSize: 6, hiring: true } },
+      { cat: "b2b", badge: "Polymarket + Kalshi", cls: "hot", price: "$1.50→$0.975/1K", name: "Polymarket & Kalshi Prediction Markets", slug: "jistudio/prediction-markets-scraper", desc: "Unified CCXT-style prediction market odds, 24h USD volume, CLOB orderbook spreads & cross-venue arbitrage.", input: { mode: "unified_trending", venue: "all", sortBy: "volume_24h_usd", limit: 25 }, sample: { venue: "polymarket", market_question: "Fed rate decision", implied_prob_yes_pct: 62.5, volume_24h_usd: 4120000 } },
       { cat: "b2b", badge: "US Federal + SEC", cls: "", price: "$6.00→$3.90/1K", name: "US Gov Contracts & SEC Intel", slug: "jistudio/us-gov-contracts-sec-intel", desc: "SAM.gov opportunities, USASpending awards, SEC EDGAR filings & OpenFDA public data unified.", input: { keyword: "cybersecurity", maxItems: 20 }, sample: { noticeId: "W912HQ26R0012", agency: "DoD", naics: "541512", responseDeadline: "2026-12-30" } },
       { cat: "b2b", badge: "Global Procurement", cls: "", price: "$3.50→$2.275/1K", name: "Global Government Tenders Intel", slug: "jistudio/global-government-tenders-intel", desc: "Normalized international public procurement notices across SAM.gov, EU TED & 7 sovereign portals.", input: { keyword: "cloud infrastructure", maxItems: 25 }, sample: { portal: "EU_TED", cpv: "72000000", country: "DE", estValueEur: 850000, deadline: "2027-01-15" } },
       { cat: "b2b", badge: "Pharma & FDA", cls: "", price: "$5.00→$3.25/1K", name: "Biotech Clinical Trials & OpenFDA", slug: "jistudio/biotech-clinical-trials-fda-intel", desc: "ClinicalTrials.gov Phase I–IV trials, sponsor pipelines, enrollment targets & OpenFDA drug signals.", input: { condition: "oncology", phase: "PHASE3", maxItems: 25 }, sample: { nctId: "NCT06123456", phase: "PHASE3", status: "RECRUITING", enrollment: 420, sponsor: "BioPharma Inc." } }

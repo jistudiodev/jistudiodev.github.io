@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Polymarket &amp; Kalshi Prediction Markets API (256 MB Zero-Proxy) | JiStudio</title>
+  <meta name="description" content="Unified CCXT-style Prediction Markets API for Polymarket & Kalshi: live yes/no probabilities, CLOB bid-ask spreads, 24h USD volume, liquidity & cross-venue arbitrage without proxies." />
+  <link rel="canonical" href="https://jistudiodev.github.io/prediction-markets/" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Polymarket & Kalshi Prediction Markets API", "applicationCategory": "DeveloperApplication", "operatingSystem": "Cloud", "url": "https://apify.com/jistudio/prediction-markets-scraper"}</script>
+  <style>
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:#0b0f17; color:#f3f4f6; line-height:1.65; }
+    .wrap { max-width:920px; margin:0 auto; padding:32px 20px 64px; }
+    a { color:#38bdf8; text-decoration:none; }
+    .badge { display:inline-block; background:#064e3b55; color:#34d399; border:1px solid #065f46; padding:4px 12px; border-radius:999px; font-size:0.82rem; font-weight:600; }
+    h1 { font-size:2rem; color:#fff; margin:12px 0; }
+    .btn { display:inline-block; padding:10px 16px; border-radius:10px; font-weight:700; background:#38bdf8; color:#0b0f17; margin-right:10px; margin-bottom:8px; }
+    .btn.sec { background:#1f2937; color:#fff; border:1px solid #334155; }
+    pre { background:#06090f; border:1px solid #1f2937; border-radius:12px; padding:16px; overflow-x:auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="../">← Back to JiStudio API &amp; MCP Hub</a> · <a href="../catalog/">All Live Actors</a></p>
+    <span class="badge">Zero-Proxy · 256 MB RAM · $0 Start Fee · Polymarket + Kalshi</span>
+    <h1>Polymarket &amp; Kalshi Prediction Markets API</h1>
+    <p>Stream normalized prediction market probabilities, 24h USD trading volume, liquidity depth, CLOB orderbook spreads, and cross-venue arbitrage signals across Polymarket and Kalshi in one unified schema.</p>
+    <p>
+      <a class="btn" href="https://apify.com/jistudio/prediction-markets-scraper" target="_blank" rel="noopener">Run on Apify Store →</a>
+      <a class="btn sec" href="https://dev.to/jistudiodev" target="_blank" rel="noopener">Engineering Guides on Dev.to</a>
+    </p>
+    <h2>Python Quickstart (Zero Dependencies)</h2>
+    <pre><code>import json, urllib.request, os
+
+req = urllib.request.Request(
+    f"https://api.apify.com/v2/acts/jistudio~prediction-markets-scraper/run-sync-get-dataset-items?token={os.environ['APIFY_TOKEN']}&amp;memory=256",
+    data=json.dumps({"mode": "unified_trending", "venue": "all", "sortBy": "volume_24h_usd", "limit": 20}).encode(),
+    headers={"Content-Type": "application/json"},
+    method="POST",
+)
+items = json.loads(urllib.request.urlopen(req).read().decode())
+print(items[0]["venue"], items[0]["market_question"], items[0].get("implied_prob_yes_pct"))</code></pre>
+  </div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5897724590c74c3bbcd1c961892f6d3c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
